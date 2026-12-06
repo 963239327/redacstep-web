@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — RedacStep</title>
+  <link rel="icon" href="./assets/icon128.png" type="image/png" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1120; color: #f8fafc; line-height: 1.65;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 48px 20px 80px; }
+    a { color: #6ee7b7; }
+    h1 { font-size: 32px; margin: 12px 0 6px; }
+    h2 { font-size: 20px; margin: 28px 0 8px; color: #a7f3d0; }
+    p, li { color: #cbd5e1; font-size: 15px; }
+    .card {
+      background: #111827; border: 1px solid #334155; border-radius: 16px; padding: 28px 30px; margin-top: 20px;
+    }
+    code { background: #1e293b; padding: 2px 6px; border-radius: 5px; font-size: 13px; color: #f8fafc; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="./">← Back to RedacStep</a>
+    <h1>RedacStep Privacy Policy</h1>
+    <p style="color:#94a3b8;margin:0;">Effective Date: December 6, 2026</p>
+
+    <div class="card">
+      <h2>1. 100% Local Processing — Zero Cloud Uploads</h2>
+      <p>RedacStep is engineered as a <strong>100% on-device Chrome &amp; Microsoft Edge extension</strong>. All screenshots, step instructions, live DOM PII/secret scans, manual annotations, console error logs, and failed network request logs are processed and stored strictly inside your browser's local <code>IndexedDB</code> and <code>chrome.storage.local</code>.</p>
+      <p><strong>RedacStep never uploads your guides, screenshots, browsing history, credentials, or logs to any server.</strong></p>
+
+      <h2>2. Zero Telemetry, Zero Analytics, Zero Ads</h2>
+      <p>RedacStep includes no third-party analytics SDKs, no tracking pixels, no advertising identifiers, and no user accounts. During normal free usage—including recording, redacting, editing, and exporting—RedacStep makes <strong>zero outbound network requests</strong>.</p>
+
+      <h2>3. Optional Pro License Verification</h2>
+      <p>If you choose to purchase a RedacStep Pro license and enter your license key inside the extension's License tab, RedacStep sends <strong>only that license key</strong> directly to Gumroad's license verification endpoint (<code>https://api.gumroad.com/v2/licenses/verify</code>) solely to verify purchase validity.</p>
+
+      <h2>4. Browser Permissions Rationale</h2>
+      <ul>
+        <li><code>activeTab</code>, <code>tabs</code>, <code>scripting</code>, and <code>&lt;all_urls&gt;</code>: Used strictly on the single tab you actively choose to scan or record—allowing RedacStep to blur sensitive DOM nodes prior to screenshots, continue capturing across multi-page workflows, and (when Bug Repro mode is enabled) capture local console/HTTP errors. RedacStep never inspects or monitors tabs when you are not actively recording.</li>
+        <li><code>storage</code>: Used exclusively to save your local settings, per-domain CSS blur selectors, active recording session metadata, and optional license status on your own device.</li>
+      </ul>
+
+      <h2>5. Deleting Your Data</h2>
+      <p>Delete any recorded guide inside RedacStep Local Studio, or uninstall the extension from Chrome/Edge to permanently erase all locally stored guides and settings.</p>
+
+      <h2>6. Contact</h2>
+      <p>Questions or privacy inquiries: <a href="mailto:icodewoods@gmail.com">icodewoods@gmail.com</a></p>
+    </div>
+  </div>
+</body>
+</html>

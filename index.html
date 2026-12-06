@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RedacStep — Auto-Redacting Local SOP &amp; Visual Bug Repro Chrome/Edge Extension</title>
+  <meta name="description" content="100% local, zero-cloud alternative to Scribe ($35/mo) and Jam.dev ($14/mo). Auto-blur PII &amp; API keys before screenshots, capture redacted console/HTTP 500 logs, and export Markdown, Offline HTML/PDF &amp; Playwright specs." />
+  <meta property="og:title" content="RedacStep — Auto-Redacting Local SOP &amp; Bug Repro Recorder" />
+  <meta property="og:description" content="Record SOPs &amp; visual bug reports 100% on-device with live DOM PII/secret auto-blur and redacted diagnostics. Free forever tier; $19 one-time Pro." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://963239327.github.io/redacstep-web/" />
+  <meta property="og:image" content="https://963239327.github.io/redacstep-web/assets/og-card-1200x630.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://963239327.github.io/redacstep-web/assets/og-card-1200x630.png" />
+  <link rel="icon" href="./assets/icon128.png" type="image/png" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --amber: #f59e0b;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 18px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--muted); }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: #fff; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 800;
+      background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+    .hero { padding: 64px 0 36px; text-align: center; }
+    .hero h1 { font-size: clamp(30px, 4.6vw, 50px); line-height: 1.14; margin: 16px auto 14px; max-width: 860px; letter-spacing: -0.7px; }
+    .hero p { color: #cbd5e1; font-size: 18px; max-width: 720px; margin: 0 auto 28px; }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; font-weight: 800; font-size: 14.5px;
+      text-decoration: none; border: 1px solid transparent; transition: transform 0.12s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-secondary { background: var(--card); color: #fff; border-color: var(--border); }
+    .btn-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border-color: rgba(245, 158, 11, 0.5); }
+    .hero-shot {
+      margin-top: 34px; border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.35); box-shadow: 0 28px 70px rgba(2, 6, 23, 0.7);
+    }
+    .hero-shot img { display: block; width: 100%; height: auto; }
+    .section { padding: 48px 0; }
+    .section h2 { font-size: 28px; margin: 0 0 8px; text-align: center; }
+    .section .lead { text-align: center; color: var(--muted); max-width: 680px; margin: 0 auto 28px; font-size: 15.5px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: rgba(30, 41, 59, 0.78); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+    .showcase-grid img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--border); }
+    table.cmp { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+    table.cmp th, table.cmp td { padding: 13px 16px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; }
+    table.cmp th { background: var(--card); color: #cbd5e1; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; max-width: 820px; margin: 0 auto; }
+    .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+    .price-card.featured { border-color: rgba(52, 211, 153, 0.65); background: linear-gradient(160deg, rgba(16, 185, 129, 0.12), rgba(17, 24, 39, 0.96)); }
+    .price-val { font-size: 36px; font-weight: 900; margin: 8px 0 14px; }
+    .price-val span { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .price-card ul { margin: 0 0 22px; padding-left: 18px; color: #cbd5e1; font-size: 14px; line-height: 1.75; }
+    .guarantee {
+      max-width: 720px; margin: 24px auto 0; text-align: center;
+      padding: 14px 18px; border-radius: 12px;
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #a7f3d0; font-size: 13.5px;
+    }
+    footer { border-top: 1px solid var(--border); margin-top: 48px; padding: 28px 0 44px; color: var(--muted); font-size: 13px; }
+    .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./">
+        <img src="./assets/icon128.png" alt="RedacStep" />
+        <span>RedacStep</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#compare">vs. Scribe &amp; Jam</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">🛡️ 100% LOCAL · ZERO CLOUD UPLOADS · CHROME &amp; EDGE</span>
+      <h1>Auto-Redacting SOP &amp; Visual Bug-Repro Recorder</h1>
+      <p>The offline, one-time-purchase alternative to <strong>Scribe ($35/mo)</strong> and <strong>Jam.dev ($14/mo)</strong>. Blur customer PII, API keys, and card numbers <em>before</em> every screenshot, capture redacted console &amp; HTTP 500 logs, and export Markdown, Offline HTML/PDF, or Playwright specs.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pricing">✨ Install Free for Chrome &amp; Edge</a>
+        <a class="btn btn-secondary" href="#compare">Compare vs. Cloud Recorders →</a>
+      </div>
+      <div class="hero-shot">
+        <img src="./assets/redacstep-demo.gif" alt="RedacStep live auto-redaction, studio editor, and offline HTML export walkthrough" />
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <h2>Built for Privacy-Strict Teams, QA Engineers &amp; Consultants</h2>
+      <p class="lead">Everything executes inside your local browser memory and IndexedDB. Zero accounts, zero servers, zero NDA leaks.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>🛡️ Live DOM Auto-Redaction</h3>
+          <p>Automatically detects 12 PII &amp; secret categories (emails, OpenAI/AWS/GitHub keys, JWTs, Luhn-checked credit cards, SSNs, DB URIs, internal IPs, currency amounts) and applies non-destructive CSS blur before screenshots.</p>
+        </article>
+        <article class="card">
+          <h3>🎯 Reusable Domain Blur Rules</h3>
+          <p>Click <strong>Blur Element</strong> once on Salesforce, Shopify Admin, Stripe, or AWS Console to permanently mask customer columns and revenue KPIs on every future recording.</p>
+        </article>
+        <article class="card">
+          <h3>🐞 Offline Visual Bug Repro</h3>
+          <p>Switch to Bug Repro mode to capture auto-redacted <code>console.error</code>, uncaught exceptions, and failed <code>4xx/5xx</code> fetch/XHR URLs right alongside numbered click screenshots.</p>
+        </article>
+        <article class="card">
+          <h3>🎨 Interactive Local Studio</h3>
+          <p>Draw blackout boxes, highlight frames, and arrows on screenshots, toggle <strong>Smart Zoom</strong> focus crops around click points, and add Note / Tip / Warning callouts.</p>
+        </article>
+        <article class="card">
+          <h3>📤 Export Everywhere Offline</h3>
+          <p>1-click copy or download for <strong>SOP Markdown</strong>, <strong>GitHub Issue</strong>, <strong>Jira Markup</strong>, <strong>Self-Contained White-Label HTML/PDF</strong>, <strong>Playwright <code>.spec.ts</code></strong>, and JSON backup.</p>
+        </article>
+        <article class="card">
+          <h3>💎 Zero Subscriptions</h3>
+          <p>Use the generous Free tier forever (up to 15 steps/guide) or unlock Pro with a single lifetime payment—no per-seat monthly billing surprises.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>See Every Screen in Action</h2>
+      <p class="lead">Real captures from RedacStep running locally in Chromium—never mocked.</p>
+      <div class="showcase-grid">
+        <img src="./assets/01-hero-auto-redact-1280x800.png" alt="Before and after live PII auto-redaction" loading="lazy" />
+        <img src="./assets/02-studio-editor-1280x800.png" alt="RedacStep Local Studio Editor with redacted Console and HTTP 500 logs" loading="lazy" />
+        <img src="./assets/03-export-offline-html-1280x800.png" alt="Exported self-contained white-label offline HTML guide" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <h2>How RedacStep Compares</h2>
+      <p class="lead">Cloud SaaS recorders charge $300+/year and require uploading internal screenshots to external servers.</p>
+      <div style="overflow-x:auto;">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>RedacStep</th>
+              <th>Scribe / Tango</th>
+              <th>Jam.dev / Marker.io</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>100% Local · 0 Cloud Uploads</strong></td>
+              <td style="color:#6ee7b7;font-weight:700;">✅ Always on-device</td>
+              <td style="color:#fda4af;">❌ Cloud required</td>
+              <td style="color:#fda4af;">❌ Cloud required</td>
+            </tr>
+            <tr>
+              <td><strong>Auto DOM PII &amp; API Key Blur Before Capture</strong></td>
+              <td style="color:#6ee7b7;font-weight:700;">✅ 12 detectors + domain rules</td>
+              <td>Paid add-on / manual</td>
+              <td>Manual blur only</td>
+            </tr>
+            <tr>
+              <td><strong>SOP Guide + Bug Repro Logs in One Tool</strong></td>
+              <td style="color:#6ee7b7;font-weight:700;">✅ Dual mode + Playwright export</td>
+              <td>SOP only</td>
+              <td>Bug only</td>
+            </tr>
+            <tr>
+              <td><strong>Offline PDF / Markdown / HTML Export</strong></td>
+              <td style="color:#6ee7b7;font-weight:700;">✅ Included (no cloud links)</td>
+              <td>Locked behind $25–$35/mo</td>
+              <td>Cloud share links</td>
+            </tr>
+            <tr>
+              <td><strong>Pricing</strong></td>
+              <td style="color:#fcd34d;font-weight:800;">Free · $19 one-time Pro</td>
+              <td>$22–$35 / user / month</td>
+              <td>$14–$39 / user / month</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <h2>Simple One-Time Pricing</h2>
+      <p class="lead">Start free forever. Upgrade once if you need unlimited length, full auto-redaction, diagnostics export, or client white-labeling.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <span class="pill" style="background:rgba(148,163,184,0.16);color:#cbd5e1;border-color:#475569;">FREE FOREVER</span>
+            <div class="price-val">$0</div>
+            <ul>
+              <li>Unlimited local SOP &amp; Bug recordings (up to 15 steps/guide)</li>
+              <li>Pre-record page PII &amp; secret scanner</li>
+              <li>Auto click rings, Smart Zoom crop &amp; manual drag-to-redact</li>
+              <li>Markdown, Offline HTML &amp; Print/PDF export</li>
+              <li>0 accounts · 0 telemetry · 0 cloud uploads</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="./privacy.html">Read Zero-Cloud Privacy Guarantee →</a>
+        </div>
+        <div class="price-card featured">
+          <div>
+            <span class="pill">LIFETIME PRO · ZERO SUBSCRIPTIONS</span>
+            <div class="price-val">$19 <span>solo</span> · $49 <span>5-seat team</span></div>
+            <ul>
+              <li>Unlimited steps per guide</li>
+              <li>Full 12-category automatic live-DOM PII &amp; secret blurring</li>
+              <li>Saved per-domain CSS auto-blur rules &amp; custom regex</li>
+              <li>Full redacted Console &amp; 4xx/5xx HTTP logs + Playwright <code>.spec.ts</code></li>
+              <li>White-label company logo, accent color &amp; remove footer</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="#pricing">Pro License Launching on Chrome &amp; Edge Stores</a>
+        </div>
+      </div>
+      <div class="guarantee">
+        ✅ <strong>14-Day No-Questions-Asked Refund Guarantee</strong> on every Pro license · Support: <code>icodewoods@gmail.com</code>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <div><strong>RedacStep</strong> — 100% Local Auto-Redacting SOP &amp; Visual Bug-Repro Studio</div>
+      <div style="display:flex;gap:16px;">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="mailto:icodewoods@gmail.com">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
