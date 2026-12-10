@@ -41,11 +41,12 @@
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(51, 65, 85, 0.7);
     }
-    .nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; gap: 16px; flex-wrap: wrap; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; padding-bottom: 14px; gap: 16px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 18px; }
     .brand img { width: 32px; height: 32px; border-radius: 8px; }
-    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--muted); }
-    .nav-links a { text-decoration: none; }
+    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--muted); }
+    .nav-links a { text-decoration: none; white-space: nowrap; }
+    @media (max-width: 480px) { .nav-links { column-gap: 12px; font-size: 13px; } }
     .nav-links a:hover { color: #fff; }
     .pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
@@ -68,6 +69,8 @@
     .btn-primary { background: var(--accent); color: #052e16; }
     .btn-secondary { background: var(--card); color: #fff; border-color: var(--border); }
     .btn-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border-color: rgba(245, 158, 11, 0.5); }
+    .buy-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .buy-row .btn { flex: 1 1 auto; white-space: nowrap; }
     .hero-shot {
       margin-top: 34px; border-radius: 16px; overflow: hidden;
       border: 1px solid rgba(148, 163, 184, 0.35); box-shadow: 0 28px 70px rgba(2, 6, 23, 0.7);
@@ -76,19 +79,19 @@
     .section { padding: 48px 0; }
     .section h2 { font-size: 28px; margin: 0 0 8px; text-align: center; }
     .section .lead { text-align: center; color: var(--muted); max-width: 680px; margin: 0 auto 28px; font-size: 15.5px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 18px; }
     .card {
       background: rgba(30, 41, 59, 0.78); border: 1px solid var(--border);
       border-radius: 16px; padding: 22px;
     }
     .card h3 { margin: 0 0 8px; font-size: 18px; }
     .card p { margin: 0; color: var(--muted); font-size: 14px; }
-    .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+    .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px; }
     .showcase-grid img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--border); }
     table.cmp { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
     table.cmp th, table.cmp td { padding: 13px 16px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; }
     table.cmp th { background: var(--card); color: #cbd5e1; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; }
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; max-width: 820px; margin: 0 auto; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 20px; max-width: 820px; margin: 0 auto; }
     .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
     .price-card.featured { border-color: rgba(52, 211, 153, 0.65); background: linear-gradient(160deg, rgba(16, 185, 129, 0.12), rgba(17, 24, 39, 0.96)); }
     .price-val { font-size: 36px; font-weight: 900; margin: 8px 0 14px; }
@@ -263,9 +266,9 @@
               <li>White-label company logo, accent color &amp; remove footer</li>
             </ul>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn btn-primary" style="flex:1;" href="https://stardustdemo.gumroad.com/l/redacstep-pro?option=vhKsaYnASHEHEdDNdPN7zg==&amp;wanted=true" target="_blank" rel="noopener">Get Solo Pro — $19</a>
-            <a class="btn btn-amber" style="flex:1;" href="https://stardustdemo.gumroad.com/l/redacstep-pro?option=kTUxNoVgXYJz9ZbLHnjPsw==&amp;wanted=true" target="_blank" rel="noopener">5-Seat Team — $49</a>
+          <div class="buy-row">
+            <a class="btn btn-primary" href="https://stardustdemo.gumroad.com/l/redacstep-pro?option=vhKsaYnASHEHEdDNdPN7zg==&amp;wanted=true" target="_blank" rel="noopener">Get Solo Pro — $19</a>
+            <a class="btn btn-amber" href="https://stardustdemo.gumroad.com/l/redacstep-pro?option=kTUxNoVgXYJz9ZbLHnjPsw==&amp;wanted=true" target="_blank" rel="noopener">5-Seat Team — $49</a>
           </div>
         </div>
       </div>
