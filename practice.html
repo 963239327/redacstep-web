@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Practice page — try RedacStep on made-up customer data</title>
+  <meta name="description" content="A made-up customer admin screen to try RedacStep's local auto-blur on. Every name, number and key on it is fake." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="./assets/icon128.png" type="image/png" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    header { background: rgba(11, 17, 32, 0.92); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
+    .brand { font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .brand span { color: var(--amber); font-weight: 600; }
+    .nav-links { display: flex; gap: 16px; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+    main.container { padding-top: 28px; padding-bottom: 40px; }
+    h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.2; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    .lead { margin: 0 0 22px; color: var(--muted); max-width: 760px; }
+    .notice { display: inline-block; margin-bottom: 14px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(245, 158, 11, 0.5); color: #fde68a; font-size: 13px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 18px; }
+    .grid .card { margin-bottom: 0; }
+    .grid + .card { margin-top: 18px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; }
+    dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 14px; font-size: 14px; }
+    dt { color: var(--muted); }
+    dd { margin: 0; overflow-wrap: anywhere; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+    form { display: grid; gap: 8px; max-width: 420px; }
+    label { font-size: 14px; color: var(--muted); }
+    input, select { width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); background: #0f172a; color: var(--text); font: inherit; }
+    .btn { display: inline-block; padding: 9px 16px; border-radius: 8px; border: 1px solid transparent; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; justify-self: start; }
+    .btn-primary { background: var(--accent); color: #022c22; }
+    .btn-secondary { background: transparent; color: var(--text); border-color: var(--border); }
+    .status { min-height: 1.6em; margin: 6px 0 0; color: #a7f3d0; font-size: 14px; }
+    footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+    footer .container { padding-top: 18px; padding-bottom: 28px; }
+    @media (max-width: 480px) {
+      h1 { font-size: 24px; }
+      .nav-links { gap: 12px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./">RedacStep <span>practice</span></a>
+      <nav class="nav-links">
+        <a href="./">Home</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <span class="notice">Every name, number and key on this page is made up.</span>
+    <h1>Acme Support Admin</h1>
+    <p class="lead">Try RedacStep here before you use it on real customer pages. Press <strong>Start Recording Tab</strong> in RedacStep, click three things, then <strong>Finish &amp; Edit</strong>: the emails, phone numbers, card, keys and IP address are blurred before every screenshot, on this computer.</p>
+
+    <section class="card">
+      <h2>Customers</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Customer</th><th>Email</th><th>Phone</th><th>Plan</th><th>Balance</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Ann Lee</td><td>ann.lee@example.com</td><td>(415) 555-0142</td><td>Team</td><td>$1,284.00</td></tr>
+            <tr><td>Raj Patel</td><td>raj.patel@example.org</td><td>212-555-0187</td><td>Basic</td><td>$96.50</td></tr>
+            <tr><td>Mia Chen</td><td>mia.chen@example.net</td><td>(646) 555-0113</td><td>Enterprise</td><td>$12,400.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Payment on file</h2>
+        <dl>
+          <dt>Card</dt><dd>4242 4242 4242 4242</dd>
+          <dt>Tax ID</dt><dd>123-45-6789</dd>
+          <dt>Last invoice</dt><dd>$1,284.00</dd>
+        </dl>
+      </section>
+      <section class="card">
+        <h2>Integration keys</h2>
+        <dl>
+          <dt>OpenAI</dt><dd><code>sk-proj-PracticeOnlyFakeKey0000000000</code></dd>
+          <dt>AWS</dt><dd><code>AKIAIOSFODNN7EXAMPLE</code></dd>
+          <dt>Session</dt><dd><code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</code></dd>
+          <dt>Server</dt><dd><code>10.0.4.17</code></dd>
+        </dl>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Update a customer</h2>
+      <form id="practiceForm">
+        <label for="custEmail">Customer email</label>
+        <input id="custEmail" type="email" value="ann.lee@example.com" />
+        <label for="plan">Plan</label>
+        <select id="plan">
+          <option>Basic</option>
+          <option selected>Team</option>
+          <option>Enterprise</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Save changes</button>
+        <p id="formStatus" class="status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Bug Repro mode</h2>
+      <p class="lead">Record in Bug Repro mode and press the button: the report gets the console error and the failed request, redacted the same way.</p>
+      <button id="causeError" class="btn btn-secondary" type="button">Cause an error</button>
+      <p id="errorStatus" class="status" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Made-up data for trying <a href="./">RedacStep</a>. This page sends nothing anywhere: no analytics, no third-party scripts.</div>
+  </footer>
+
+  <script>
+    document.getElementById('practiceForm').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      document.getElementById('formStatus').textContent = 'Saved. Nothing was sent anywhere.';
+    });
+    document.getElementById('causeError').addEventListener('click', function () {
+      var status = document.getElementById('errorStatus');
+      console.error('Payment sync failed for ann.lee@example.com with key sk-proj-PracticeOnlyFakeKey0000000000');
+      fetch('./practice-missing-report.json', { cache: 'no-store' }).then(function (res) {
+        status.textContent = 'The report request failed with HTTP ' + res.status + ', on purpose.';
+      }, function () {
+        status.textContent = 'The report request failed, on purpose.';
+      });
+    });
+  </script>
+</body>
+</html>
