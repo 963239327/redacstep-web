@@ -55,6 +55,9 @@
     .hero { padding: 64px 0 36px; text-align: center; }
     .hero h1 { font-size: clamp(30px, 4.6vw, 50px); line-height: 1.14; margin: 16px auto 14px; max-width: 860px; letter-spacing: -0.7px; }
     .hero p { color: #cbd5e1; font-size: 18px; max-width: 720px; margin: 0 auto 28px; }
+    .store-note { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+    .hero .store-note { color: var(--muted); font-size: 14px; margin: 14px auto 0; }
+    .nowrap { white-space: nowrap; }
     .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -122,9 +125,12 @@
       <span class="pill">🛡️ 100% LOCAL · ZERO CLOUD UPLOADS · CHROME &amp; EDGE</span>
       <h1>Auto-Redacting SOP &amp; Visual Bug-Repro Recorder</h1>
       <p>The offline, one-time-purchase alternative to <strong>Scribe ($35/mo)</strong> and <strong>Jam.dev ($14/mo)</strong>. Blur customer PII, API keys, and card numbers <em>before</em> every screenshot, capture redacted console &amp; HTTP 500 logs, and export Markdown, Offline HTML/PDF, or Playwright specs.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#pricing">✨ Install Free for Chrome &amp; Edge</a>
-        <a class="btn btn-secondary" href="#compare">Compare vs. Cloud Recorders →</a>
+      <div data-install="hero">
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/eigafpcdhbokogadklgabhilfkhhjahp" target="_blank" rel="noopener">✨ Add to Microsoft Edge — Free</a>
+          <a class="btn btn-secondary" href="#compare">Compare vs. Cloud Recorders →</a>
+        </div>
+        <p class="store-note"><span class="nowrap">Free on Microsoft Edge Add-ons</span> · <span class="nowrap">Chrome Web Store: in review</span></p>
       </div>
       <div class="hero-shot">
         <img src="./assets/redacstep-demo.gif" alt="RedacStep live auto-redaction, studio editor, and offline HTML export walkthrough" />
@@ -237,7 +243,13 @@
               <li>0 accounts · 0 telemetry · 0 cloud uploads</li>
             </ul>
           </div>
-          <a class="btn btn-secondary" href="./privacy.html">Read Zero-Cloud Privacy Guarantee →</a>
+          <div data-install="free-plan">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/eigafpcdhbokogadklgabhilfkhhjahp" target="_blank" rel="noopener">Add to Microsoft Edge — Free</a>
+              <a class="btn btn-secondary" href="./privacy.html">Read the Privacy Guarantee →</a>
+            </div>
+            <p class="store-note">Chrome Web Store: in review</p>
+          </div>
         </div>
         <div class="price-card featured">
           <div>
