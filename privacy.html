@@ -43,7 +43,7 @@
       <h2>4. Browser Permissions Rationale</h2>
       <ul>
         <li><code>activeTab</code>, <code>tabs</code>, <code>scripting</code>, and <code>&lt;all_urls&gt;</code>: Used strictly on the single tab you actively choose to scan or record—allowing RedacStep to blur sensitive DOM nodes prior to screenshots, continue capturing across multi-page workflows, and (when Bug Repro mode is enabled) capture local console/HTTP errors. RedacStep never inspects or monitors tabs when you are not actively recording.</li>
-        <li><code>storage</code>: Used exclusively to save your local settings, per-domain CSS blur selectors, active recording session metadata, and optional license status on your own device.</li>
+        <li><code>storage</code>: Used exclusively to save your local settings, per-domain CSS blur selectors, active recording session metadata, a count of your finished exports (used once, to ask for a store rating; it never leaves your device), and optional license status on your own device.</li>
       </ul>
 
       <h2>5. Deleting Your Data</h2>
