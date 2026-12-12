@@ -79,7 +79,7 @@
   <main class="container">
     <span class="notice">Every name, number and key on this page is made up.</span>
     <h1>Acme Support Admin</h1>
-    <p class="lead">Try RedacStep here before you use it on real customer pages. Press <strong>Start Recording Tab</strong> in RedacStep, click three things, then <strong>Finish &amp; Edit</strong>: the emails, phone numbers, card, keys and IP address are blurred before every screenshot, on this computer.</p>
+    <p class="lead">Try RedacStep here before you use it on real customer pages. Press <strong>Start Recording Tab</strong> in RedacStep, click three things, then <strong>Finish &amp; Edit</strong>: the customer names, address, emails, phone numbers, card, keys and IP address are blurred before every screenshot, on this computer.</p>
 
     <section class="card">
       <h2>Customers</h2>
@@ -122,6 +122,8 @@
       <form id="practiceForm">
         <label for="custEmail">Customer email</label>
         <input id="custEmail" type="email" value="ann.lee@example.com" />
+        <label for="shipAddress">Shipping address</label>
+        <input id="shipAddress" type="text" autocomplete="shipping street-address" value="1 Example Way, Springfield" />
         <label for="plan">Plan</label>
         <select id="plan">
           <option>Basic</option>
