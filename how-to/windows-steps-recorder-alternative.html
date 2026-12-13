@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Windows Steps Recorder alternative for web apps, in Microsoft Edge</title>
+  <meta name="description" content="Steps Recorder (psr.exe) is deprecated. For tasks in a browser, a free Edge and Chrome extension records each click as a numbered screenshot, data blurred." />
+  <link rel="canonical" href="https://963239327.github.io/redacstep-web/how-to/windows-steps-recorder-alternative.html" />
+  <meta property="og:title" content="A Windows Steps Recorder alternative for web apps, in Microsoft Edge" />
+  <meta property="og:description" content="Steps Recorder (psr.exe) is deprecated. For tasks in a browser, a free Edge and Chrome extension records each click as a numbered screenshot, data blurred." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://963239327.github.io/redacstep-web/how-to/windows-steps-recorder-alternative.html" />
+  <meta property="og:image" content="https://963239327.github.io/redacstep-web/assets/og-card-1200x630.png" />
+  <link rel="icon" href="../assets/icon128.png" type="image/png" />
+  <style>
+    :root { --bg: #0b1120; --surface: #111827; --card: #1e293b; --border: #334155; --text: #f8fafc; --muted: #94a3b8; --accent: #10b981; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: radial-gradient(circle at 20% 0%, #172554 0%, var(--bg) 52%); color: var(--text); line-height: 1.6; }
+    a { color: inherit; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    header { border-bottom: 1px solid rgba(51, 65, 85, 0.7); }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; padding-bottom: 14px; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 18px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--muted); }
+    .nav-links a { text-decoration: none; white-space: nowrap; }
+    h1 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.16; margin: 40px 0 14px; letter-spacing: -0.5px; }
+    h2 { font-size: 24px; margin: 40px 0 12px; }
+    .lead { color: #cbd5e1; font-size: 17px; max-width: 760px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 8px; }
+    .btn { display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 10px; font-weight: 800; font-size: 14.5px; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; vertical-align: top; overflow-wrap: anywhere; }
+    th { background: var(--card); color: #cbd5e1; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+    td:first-child { color: var(--muted); font-weight: 700; min-width: 120px; }
+    ul { padding-left: 20px; color: #cbd5e1; }
+    .muted { color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; }
+    footer { border-top: 1px solid var(--border); margin-top: 48px; padding: 24px 0 40px; color: var(--muted); font-size: 13px; }
+    .foot-row { display: flex; gap: 8px 18px; flex-wrap: wrap; }
+    @media (max-width: 600px) {
+      thead { display: none; }
+      table, tbody, tr, td { display: block; width: 100%; }
+      tr { border-bottom: 1px solid var(--border); padding: 6px 0; }
+      td { border: 0; padding: 4px 14px; }
+      td[data-label]::before { content: attr(data-label) ": "; font-weight: 700; color: #cbd5e1; }
+    }
+    main p, main li { max-width: 760px; }
+    main p { color: #cbd5e1; }
+    ol { padding-left: 22px; color: #cbd5e1; }
+    li { margin: 6px 0; }
+    figure { margin: 28px 0 8px; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; }
+    figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../"><img src="../assets/icon128.png" alt="RedacStep" /><span>RedacStep</span></a>
+      <nav class="nav-links"><a href="../#features">Features</a><a href="../#pricing">Pricing</a><a href="../privacy.html">Privacy Policy</a></nav>
+    </div>
+  </header>
+  <main class="container">
+    <h1>A Windows Steps Recorder alternative for web apps, in Microsoft Edge</h1>
+    <p class="lead">Microsoft no longer updates Steps Recorder (psr.exe) and will remove it from a future version of Windows. If the steps you record happen in a browser, as with web apps, admin consoles and support tools, RedacStep does the same job inside Microsoft Edge: each click becomes a numbered step with a screenshot, and emails, card numbers and keys are blurred before each capture. It is free on Microsoft Edge Add-ons and also runs in Google Chrome.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/eigafpcdhbokogadklgabhilfkhhjahp?utm_source=seo-windows-steps-recorder-alternative&amp;utm_medium=how-to&amp;utm_content=install" target="_blank" rel="noopener">Add to Microsoft Edge, free</a><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/kekhhpfhpfeebkhojokobdgbkimhaodl?utm_source=seo-windows-steps-recorder-alternative&amp;utm_medium=how-to&amp;utm_content=install" target="_blank" rel="noopener">Add to Chrome, free</a></div>
+    <p class="muted">Free plan with no account, up to 15 steps a guide. Pro is $19 once for one person or $49 once for a team of five.</p>
+
+    <h2>Step by step</h2>
+    <ol>
+      <li>Open RedacStep on Microsoft Edge Add-ons and click Get.</li>
+      <li>Click the Extensions button in the toolbar and show RedacStep in the toolbar, so it is one click away.</li>
+      <li>Open the web app, click the RedacStep icon, choose SOP Guide or Bug Repro, and click Start Recording Tab.</li>
+      <li>Do the task, then click Finish &amp; Edit to check the steps and add notes.</li>
+      <li>Export Markdown, one offline HTML file or a PDF, where Steps Recorder saved a ZIP file with an MHT document inside.</li>
+    </ol>
+    <figure>
+      <img src="../assets/02-studio-editor-1280x800.png" alt="A recorded step in the RedacStep editor, numbered, with a note and drawing tools" width="1280" height="800" loading="lazy" />
+      <figcaption>A recorded step in the Studio, ready to export.</figcaption>
+    </figure>
+
+    <h2>What changes from Steps Recorder</h2>
+    <ul>
+      <li>RedacStep records browser tabs only. For desktop apps, Microsoft points to the Snipping Tool, Xbox Game Bar and Microsoft Clipchamp.</li>
+      <li>It blurs emails, card numbers, API keys and tokens before each screenshot, where Steps Recorder captured the screen as it was.</li>
+      <li>Guides stay on your computer and open in any browser or Markdown editor.</li>
+    </ul>
+
+    <p class="muted">Source: <a href="https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features" rel="nofollow noopener" target="_blank">Microsoft's list of deprecated Windows features</a>, checked 2026-12-13.</p>
+
+    <h2>More guides</h2>
+    <ul>
+      <li><a href="./blur-sensitive-info-in-screenshots.html">Blur sensitive info in screenshots</a></li>
+      <li><a href="./create-sop-from-browser-clicks.html">Create an SOP from browser clicks</a></li>
+      <li><a href="./write-bug-report-with-console-logs.html">Write a bug report with console logs</a></li>
+      <li><a href="./share-guides-without-leaking-data.html">Share guides without leaking data</a></li>
+      <li><a href="../#compare">How RedacStep compares with Scribe, Tango, Jam and Folge</a></li>
+    </ul>
+  </main>
+  <footer>
+    <div class="container foot-row">
+      <a href="../">RedacStep home</a>
+      <a href="../#pricing">Pricing</a>
+      <a href="../privacy.html">Privacy Policy</a>
+    </div>
+  </footer>
+</body>
+</html>
