@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help &amp; Feedback — RedacStep</title>
+  <meta name="description" content="Short answers for RedacStep users: something stayed readable or too much was blurred, pages it cannot record, moving guides, Pro and refunds, and how to write to us." />
+  <link rel="canonical" href="https://963239327.github.io/redacstep-web/help.html" />
+  <link rel="icon" href="./assets/icon128.png" type="image/png" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1120; color: #f8fafc; line-height: 1.65;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 48px 20px 80px; }
+    a { color: #6ee7b7; }
+    h1 { font-size: 32px; margin: 12px 0 6px; }
+    h2 { font-size: 20px; margin: 28px 0 8px; color: #a7f3d0; }
+    h2:first-child { margin-top: 0; }
+    p, li { color: #cbd5e1; font-size: 15px; }
+    .card {
+      background: #111827; border: 1px solid #334155; border-radius: 16px; padding: 28px 30px; margin-top: 20px;
+    }
+    code { background: #1e293b; padding: 2px 6px; border-radius: 5px; font-size: 13px; color: #f8fafc; overflow-wrap: anywhere; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+    .btn {
+      display: inline-block; padding: 10px 16px; border-radius: 10px; border: 1px solid #10b981;
+      background: #10b981; color: #022c22; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none;
+      white-space: nowrap; cursor: pointer;
+    }
+    .btn-ghost { background: transparent; color: #6ee7b7; border-color: #334155; }
+    .status { color: #a7f3d0; font-size: 14px; }
+    @media (max-width: 480px) {
+      .wrap { padding-top: 32px; }
+      .card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="./">← Back to RedacStep</a>
+    <h1>Help &amp; feedback</h1>
+    <p style="color:#94a3b8;margin:0;">Short answers to what new users run into, and how to reach us. RedacStep has no account and no analytics, so what you tell us is how we learn what to fix.</p>
+
+    <div class="card">
+      <h2 id="stayed-readable">Something stayed readable in a screenshot</h2>
+      <p>RedacStep blurs what it detects before each screenshot, but no detector finds everything. To hide the rest:</p>
+      <ul>
+        <li>In the Studio, draw a <strong>⬛ Redact Box</strong> over it. The exports show that spot blacked out.</li>
+        <li>While recording, press <strong>Blur Element</strong> in the page's floating bar, then click what should be hidden. It stays blurred on that page from the next screenshot on.</li>
+        <li>With Pro, add your company's domains and your own patterns under <strong>🛡️ Blur Rules</strong> in the Studio, and the elements you pick with Blur Element stay blurred on later recordings of that site.</li>
+      </ul>
+      <p>Then tell us what kind of data it was, for example "a customer's name in a greeting". Please describe it in words, and never send the screenshot.</p>
+
+      <h2 id="too-much">Too much was blurred</h2>
+      <p>The RedacStep popup has a switch for each broad kind of blur. Turn off <strong>🪪 Names and addresses</strong> if the names, addresses and birth dates a page labels may show; <strong>💰 Also blur currency amounts</strong> is off unless you turned it on. Emails, phone numbers, cards, keys and the other secrets stay blurred. The blur is applied to the page before each screenshot, so a step you already took can't be unblurred: record it again.</p>
+
+      <h2 id="chrome-caution">Chrome says "Proceed with caution"</h2>
+      <p>With Enhanced protection on, Chrome may say that the extension "is not trusted by Enhanced Safe Browsing". Google shows this for extensions from developers who are new to the Chrome Web Store, and that trust generally takes a few months. It is not a malware finding: RedacStep passed the store's review. You can choose <em>Continue to install</em>; <a href="./#chrome-caution">the homepage explains more</a>.</p>
+
+      <h2 id="cannot-record">A page can't be recorded</h2>
+      <p>RedacStep records regular websites (<code>http</code> and <code>https</code>). No extension may record the browser's own pages (<code>chrome://</code>, <code>edge://</code>, <code>about:</code>) or the extension stores, and RedacStep doesn't record files opened from your disk (<code>file://</code>). To try it, open the <a href="./practice.html">practice page</a>: a made-up customer admin screen with data of every kind RedacStep blurs.</p>
+
+      <h2 id="move-guides">Where guides live, and moving them</h2>
+      <p>Guides, screenshots and logs stay in this browser on this computer: there is no cloud copy. To move a guide, open it in the Studio and press <strong>Backup JSON</strong>; in the other browser, press <strong>Import JSON</strong> in the Studio. Uninstalling RedacStep deletes its guides, so back them up first.</p>
+
+      <h2 id="pro">Pro: activating, another browser, refunds</h2>
+      <p>Pro is a one-time purchase on Gumroad: $19 for one person or $49 for a team of five. Your license key is on the Gumroad receipt. In the Studio, open <strong>🔑 License</strong>, paste the key and press <strong>Verify &amp; Activate</strong>. On another browser or computer, or after a reinstall, enter the same key there. Every Pro license has a 14-day no-questions-asked refund: write to us below.</p>
+
+      <h2 id="what-leaves">What leaves your computer</h2>
+      <p>Only the license check: once you enter a Pro key, RedacStep sends that key to Gumroad's license API to confirm it. Recording, blurring, editing and exporting send nothing, and there is no account and no analytics (<a href="./privacy.html">privacy policy</a>). A Help &amp; feedback link in RedacStep tells this page only your RedacStep version, browser and plan. This page puts them in the mail subject below and sends nothing.</p>
+    </div>
+
+    <div class="card" id="contact">
+      <h2>Write to us</h2>
+      <p>Tell us what you were trying to do, what happened and what you expected. Please describe any customer data in words instead of attaching a screenshot of it.</p>
+      <p class="row"><a id="mailLink" class="btn" href="mailto:icodewoods@gmail.com?subject=RedacStep%20feedback">✉️ Write feedback by mail</a></p>
+      <p class="row"><span>Address: <code id="mailAddress">icodewoods@gmail.com</code></span><button id="copyAddress" type="button" class="btn btn-ghost">Copy address</button><span id="copyNote" class="status" role="status"></span></p>
+      <p>Developers can also open an issue on the public <a href="https://github.com/963239327/redacstep-web/issues/new">redacstep-web</a> repository. Everything there is public, so never paste customer data, keys or screenshots of real pages.</p>
+    </div>
+  </div>
+  <script src="./assets/help.js"></script>
+</body>
+</html>
