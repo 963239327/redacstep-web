@@ -30,6 +30,11 @@
     .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 8px; }
     .btn { display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 10px; font-weight: 800; font-size: 14.5px; text-decoration: none; }
     .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-secondary { background: var(--card); color: #fff; border: 1px solid var(--border); }
+    .install-note { color: var(--muted); font-size: 13.5px; margin: 14px 0 0; }
+    .install-mobile { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+    .install-mobile p { flex-basis: 100%; margin: 0 0 4px; color: #cbd5e1; }
+    .install-mobile button.btn { font-family: inherit; border: 1px solid transparent; cursor: pointer; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
     th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; vertical-align: top; overflow-wrap: anywhere; }
@@ -72,9 +77,9 @@
     <ol>
       <li>Install RedacStep in Chrome or Microsoft Edge. There is no account to create.</li>
       <li>Open the page where the task starts, click the RedacStep icon and choose SOP Guide.</li>
-      <li>Click Start Recording Tab and do the task once at your normal pace. Each click becomes a step, and so does the text you type into a field.</li>
+      <li>Click Start Recording Tab and do the task once at your normal pace. Each click becomes a step, and so does the text you type into a field. If the task opens a new tab or a popup, the recording follows it.</li>
       <li>Click Finish &amp; Edit. In the Studio, rewrite the step titles in your own words, add Note, Tip or Warning callouts, draw boxes and arrows, and use Smart Zoom to crop around each click.</li>
-      <li>Choose Markdown (SOP) and copy or download it for your wiki, or save Offline HTML or Print / PDF to hand the guide over as one file.</li>
+      <li>Choose Markdown (SOP) and copy or download it for your wiki, or save Offline HTML or Print / PDF to hand the guide over as one file. With Pro, the Word .docx button saves it as a Word document.</li>
     </ol>
     <figure>
       <img src="../assets/02-studio-editor-1280x800.png" alt="A recorded step in the RedacStep editor, numbered, with a note and drawing tools" width="1280" height="800" loading="lazy" />
@@ -91,7 +96,7 @@
     </ul>
 
     <h2>Free and Pro</h2>
-    <p>The free plan records up to 15 steps a guide, enough for most single tasks. Pro lifts the 15-step limit, puts your own logo on the exports and removes the RedacStep footer. Pro is $19 once for one person or $49 once for a team of five.</p>
+    <p>The free plan records up to 15 steps a guide, enough for most single tasks. Pro lifts the 15-step limit, exports Word documents, puts your own logo on the exports and removes the RedacStep footer. Pro is $19 once for one person or $49 once for a team of five.</p>
 
     <h2>More guides</h2>
     <ul>
@@ -109,5 +114,6 @@
       <a href="../privacy.html">Privacy Policy</a>
     </div>
   </footer>
+  <script src="../assets/install.js"></script>
 </body>
 </html>

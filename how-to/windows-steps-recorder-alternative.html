@@ -30,6 +30,11 @@
     .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 8px; }
     .btn { display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 10px; font-weight: 800; font-size: 14.5px; text-decoration: none; }
     .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-secondary { background: var(--card); color: #fff; border: 1px solid var(--border); }
+    .install-note { color: var(--muted); font-size: 13.5px; margin: 14px 0 0; }
+    .install-mobile { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+    .install-mobile p { flex-basis: 100%; margin: 0 0 4px; color: #cbd5e1; }
+    .install-mobile button.btn { font-family: inherit; border: 1px solid transparent; cursor: pointer; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
     th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; vertical-align: top; overflow-wrap: anywhere; }
@@ -74,7 +79,7 @@
       <li>Click the Extensions button in the toolbar and show RedacStep in the toolbar, so it is one click away.</li>
       <li>Open the web app, click the RedacStep icon, choose SOP Guide or Bug Repro, and click Start Recording Tab.</li>
       <li>Do the task, then click Finish &amp; Edit to check the steps and add notes.</li>
-      <li>Export Markdown, one offline HTML file or a PDF, where Steps Recorder saved a ZIP file with an MHT document inside.</li>
+      <li>Export Markdown, one offline HTML file or a PDF, or with Pro a Word document, where Steps Recorder saved a ZIP file with an MHT document inside.</li>
     </ol>
     <figure>
       <img src="../assets/02-studio-editor-1280x800.png" alt="A recorded step in the RedacStep editor, numbered, with a note and drawing tools" width="1280" height="800" loading="lazy" />
@@ -84,6 +89,7 @@
     <h2>What changes from Steps Recorder</h2>
     <ul>
       <li>RedacStep records browser tabs only. For desktop apps, Microsoft points to the Snipping Tool, Xbox Game Bar and Microsoft Clipchamp.</li>
+      <li>A task that opens a new tab or a popup stays one recording, and Alt+Shift+S (Control+Shift+S on a Mac) adds the screen you see as a step, such as a result that needs no click.</li>
       <li>It blurs emails, card numbers, API keys and tokens before each screenshot, where Steps Recorder captured the screen as it was.</li>
       <li>Guides stay on your computer and open in any browser or Markdown editor.</li>
     </ul>
@@ -106,5 +112,6 @@
       <a href="../privacy.html">Privacy Policy</a>
     </div>
   </footer>
+  <script src="../assets/install.js"></script>
 </body>
 </html>

@@ -30,6 +30,11 @@
     .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 8px; }
     .btn { display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 10px; font-weight: 800; font-size: 14.5px; text-decoration: none; }
     .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-secondary { background: var(--card); color: #fff; border: 1px solid var(--border); }
+    .install-note { color: var(--muted); font-size: 13.5px; margin: 14px 0 0; }
+    .install-mobile { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+    .install-mobile p { flex-basis: 100%; margin: 0 0 4px; color: #cbd5e1; }
+    .install-mobile button.btn { font-family: inherit; border: 1px solid transparent; cursor: pointer; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
     th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; vertical-align: top; overflow-wrap: anywhere; }
@@ -72,7 +77,7 @@
     <ol>
       <li>Record with automatic redaction on, so the screenshots never hold emails, card numbers, keys or tokens in clear.</li>
       <li>Blur what no detector can know is private, such as customer names and internal project names, with Blur Element while you record or with a blackout box in the Studio.</li>
-      <li>Read every step title and page address in the guide, not only the images: they come from the page and can carry names or IDs.</li>
+      <li>Read every step title and page address in the guide, not only the images. RedacStep runs its detectors on the text it saves too, such as a guide title taken from the tab title, but a name in free text is not a pattern it can find.</li>
       <li>Export the guide as a file: Markdown for your wiki, or one offline HTML file or a PDF for people outside it.</li>
       <li>Open the export once as your reader will see it, then share it the way you share other internal documents.</li>
     </ol>
@@ -103,5 +108,6 @@
       <a href="../privacy.html">Privacy Policy</a>
     </div>
   </footer>
+  <script src="../assets/install.js"></script>
 </body>
 </html>

@@ -30,6 +30,11 @@
     .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 8px; }
     .btn { display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 10px; font-weight: 800; font-size: 14.5px; text-decoration: none; }
     .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-secondary { background: var(--card); color: #fff; border: 1px solid var(--border); }
+    .install-note { color: var(--muted); font-size: 13.5px; margin: 14px 0 0; }
+    .install-mobile { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+    .install-mobile p { flex-basis: 100%; margin: 0 0 4px; color: #cbd5e1; }
+    .install-mobile button.btn { font-family: inherit; border: 1px solid transparent; cursor: pointer; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
     th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; vertical-align: top; overflow-wrap: anywhere; }
@@ -67,11 +72,11 @@
         <thead><tr><th></th><th>RedacStep</th><th>Tango</th></tr></thead>
         <tbody>
           <tr><td>Where your recordings live</td><td data-label="RedacStep">This computer only: no account, no upload, no telemetry</td><td data-label="Tango">Tango's cloud (SOC 2)</td></tr>
-          <tr><td>Redaction</td><td data-label="RedacStep">Automatic, before every screenshot, on every plan: 12 detectors plus labelled names, addresses and birth dates; console and network logs too</td><td data-label="Tango">Blur while capturing on Pro; automatic PII detection only on Enterprise</td></tr>
-          <tr><td>What it captures</td><td data-label="RedacStep">Clicks, typing and page changes in a browser tab, a screenshot per step</td><td data-label="Tango">Browser on the free plan; desktop on Pro</td></tr>
+          <tr><td>Redaction</td><td data-label="RedacStep">Automatic, before every screenshot, on every plan: keys, tokens, passwords, card, bank and ID numbers, emails and phone numbers, plus labelled names, addresses and birth dates; every screenshot checked afterwards; console and network logs too</td><td data-label="Tango">Blur while capturing on Pro; automatic PII detection only on Enterprise</td></tr>
+          <tr><td>What it captures</td><td data-label="RedacStep">Clicks, typing and page changes, a screenshot per step, across the tabs and popups a workflow opens; any screen on demand</td><td data-label="Tango">Browser on the free plan; desktop on Pro</td></tr>
           <tr><td>Free plan</td><td data-label="RedacStep">Unlimited guides of up to 15 steps each; Markdown, HTML and PDF exports</td><td data-label="Tango">5 shared workflows, browser capture</td></tr>
-          <tr><td>What you pay for</td><td data-label="RedacStep">Guides over 15 steps; white-label exports; full logs and a Playwright spec; saved per-site blur rules; company domains and custom patterns</td><td data-label="Tango">Unlimited workflows; desktop capture; exports; blur while capturing; annotation</td></tr>
-          <tr><td>Exports</td><td data-label="RedacStep">Markdown with images (.zip), offline HTML, PDF, GitHub and Jira issue text</td><td data-label="Tango">Link and embed; PDF, Markdown and HTML on Pro</td></tr>
+          <tr><td>What you pay for</td><td data-label="RedacStep">Guides over 15 steps, with no limit; Word (.docx) export; white-label exports; full logs and a Playwright spec; saved per-site blur rules; company domains and custom patterns</td><td data-label="Tango">Unlimited workflows; desktop capture; exports; blur while capturing; annotation</td></tr>
+          <tr><td>Exports</td><td data-label="RedacStep">Markdown with images (.zip), offline HTML, PDF, GitHub and Jira issue text; Word (.docx) in Pro</td><td data-label="Tango">Link and embed; PDF, Markdown and HTML on Pro</td></tr>
           <tr><td>Price</td><td data-label="RedacStep">Free; Pro $19 once for one person, $49 once for a team of five</td><td data-label="Tango">Pro, 1 or 2 users: $22 a user a month billed yearly ($30 billed monthly); Pro, 3 or more users: $15 a user a month billed yearly ($20 billed monthly); Enterprise: custom price</td></tr>
           <tr><td>One person for a year</td><td data-label="RedacStep">$0, or $19 once</td><td data-label="Tango">$264 to $360 a year</td></tr>
           <tr><td>Chrome Web Store</td><td data-label="RedacStep">New: no ratings yet</td><td data-label="Tango">4.6 stars from 346 ratings, 400K users</td></tr>
@@ -104,5 +109,6 @@
       <a href="../privacy.html">Privacy Policy</a>
     </div>
   </footer>
+  <script src="../assets/install.js"></script>
 </body>
 </html>

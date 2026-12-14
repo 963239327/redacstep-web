@@ -70,6 +70,10 @@
     .btn:hover { transform: translateY(-1px); }
     .btn-primary { background: var(--accent); color: #052e16; }
     .btn-secondary { background: var(--card); color: #fff; border-color: var(--border); }
+    .install-note { color: var(--muted); font-size: 13.5px; margin: 14px 0 0; }
+    .install-mobile { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+    .install-mobile p { flex-basis: 100%; margin: 0 0 4px; color: #cbd5e1; }
+    .install-mobile button.btn { font-family: inherit; border: 1px solid transparent; cursor: pointer; }
     .btn-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border-color: rgba(245, 158, 11, 0.5); }
     .buy-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .buy-row .btn { flex: 1 1 auto; white-space: nowrap; }
@@ -78,6 +82,8 @@
       border: 1px solid rgba(148, 163, 184, 0.35); box-shadow: 0 28px 70px rgba(2, 6, 23, 0.7);
     }
     .hero-shot img { display: block; width: 100%; height: auto; }
+    .hero .sample-note { color: var(--muted); font-size: 15px; margin: 16px auto 0; }
+    .sample-note a { display: inline-block; padding: 4px 0; color: #6ee7b7; font-weight: 700; }
     .section { padding: 48px 0; }
     .section h2 { font-size: 28px; margin: 0 0 8px; text-align: center; }
     .section .lead { text-align: center; color: var(--muted); max-width: 680px; margin: 0 auto 28px; font-size: 15.5px; }
@@ -141,6 +147,7 @@
       <div class="hero-shot">
         <img src="./assets/redacstep-demo.gif" alt="RedacStep blurring an email, a card number and an API key, redacting a logged error, and a recorded step in the editor and in the offline export" />
       </div>
+      <p class="sample-note"><a class="nowrap" href="./sample-guide.html">Open a sample guide — no install</a> · <span class="nowrap">the offline HTML a teammate gets,</span> <span class="nowrap">recorded on made-up data</span></p>
     </section>
 
     <section class="section" id="features">
@@ -149,15 +156,27 @@
       <div class="grid-3">
         <article class="card">
           <h3>🛡️ Live DOM Auto-Redaction</h3>
-          <p>Automatically detects 12 PII &amp; secret categories (emails, OpenAI/AWS/GitHub keys, JWTs, Luhn-checked credit cards, SSNs, DB URIs, internal IPs, currency amounts) and applies non-destructive CSS blur before screenshots.</p>
+          <p>Blurs emails, phone numbers, API keys and tokens (OpenAI, AWS, GitHub, Stripe, Slack, Google and more), values labelled password, secret or token, JWTs, Luhn-checked card numbers, IBANs, ID numbers from the US, UK, China, India and Canada, database URIs and internal IPs, plus labelled names, addresses and birth dates, and currency amounts when you switch them on. The blur is non-destructive CSS, applied before each screenshot.</p>
+        </article>
+        <article class="card">
+          <h3>✅ Every Screenshot Checked</h3>
+          <p>After each screenshot, RedacStep checks the image itself: if a blur did not make it in, on the page or inside any frame, it takes the shot again, and if that fails too, the step keeps no image and says why. A blur that fails never shows the data in clear.</p>
         </article>
         <article class="card">
           <h3>🎯 Reusable Domain Blur Rules</h3>
-          <p>Click <strong>Blur Element</strong> once on Salesforce, Shopify Admin, Stripe, or AWS Console to permanently mask customer columns and revenue KPIs on every future recording.</p>
+          <p>Click <strong>Blur Element</strong> on any page to hide a customer column or a revenue KPI. With Pro, RedacStep remembers it for that site, so Salesforce, Shopify Admin, Stripe or AWS Console stay masked on every future recording.</p>
         </article>
         <article class="card">
           <h3>🐞 Offline Visual Bug Repro</h3>
           <p>Switch to Bug Repro mode to capture auto-redacted <code>console.error</code>, uncaught exceptions, and failed <code>4xx/5xx</code> fetch/XHR URLs right alongside numbered click screenshots.</p>
+        </article>
+        <article class="card">
+          <h3>🗂️ Follows Tabs &amp; Popups</h3>
+          <p>A workflow that opens a new tab or a popup stays one guide: recording follows the tabs and popups it opens, and any tab you add, with a screenshot for every step.</p>
+        </article>
+        <article class="card">
+          <h3>📸 Capture Any Screen, Add Steps Later</h3>
+          <p>Add the screen you see as a step with one button on the on-page controls or a keyboard shortcut, and record more steps into a finished guide after any step.</p>
         </article>
         <article class="card">
           <h3>🎨 Interactive Local Studio</h3>
@@ -165,7 +184,7 @@
         </article>
         <article class="card">
           <h3>📤 Export Everywhere Offline</h3>
-          <p>1-click copy or download for <strong>SOP Markdown</strong>, <strong>GitHub Issue</strong>, <strong>Jira Markup</strong>, <strong>Self-Contained White-Label HTML/PDF</strong>, <strong>Playwright <code>.spec.ts</code></strong>, and JSON backup.</p>
+          <p>1-click copy or download for <strong>SOP Markdown</strong>, <strong>GitHub Issue</strong>, <strong>Jira Markup</strong>, <strong>Self-Contained White-Label HTML/PDF</strong>, <strong>Playwright <code>.spec.ts</code></strong>, and JSON backup. Pro adds <strong>Word (.docx)</strong>.</p>
         </article>
         <article class="card">
           <h3>💎 Zero Subscriptions</h3>
@@ -207,7 +226,7 @@
             </tr>
             <tr>
               <td><strong>Auto DOM PII &amp; API Key Blur Before Capture</strong></td>
-              <td style="color:#6ee7b7;font-weight:700;">✅ 12 detectors + domain rules</td>
+              <td style="color:#6ee7b7;font-weight:700;">✅ Built-in detectors + domain rules</td>
               <td>Enterprise plans only; manual below</td>
               <td>Manual (Jam: auto only in requested recordings)</td>
             </tr>
@@ -237,7 +256,7 @@
 
     <section class="section" id="pricing">
       <h2>Simple One-Time Pricing</h2>
-      <p class="lead">Start free forever. Upgrade once if you need unlimited length, saved site blur rules, full diagnostics export, or client white-labeling.</p>
+      <p class="lead">Start free forever. Upgrade once if you need unlimited length, Word export, saved site blur rules, full diagnostics export, or client white-labeling.</p>
       <div class="pricing-grid">
         <div class="price-card">
           <div>
@@ -255,7 +274,7 @@
             <div style="display:flex;flex-direction:column;gap:8px;">
               <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/eigafpcdhbokogadklgabhilfkhhjahp?utm_source=redacstep-web&amp;utm_medium=homepage&amp;utm_content=plan" target="_blank" rel="noopener">Add to Microsoft Edge — Free</a>
               <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/kekhhpfhpfeebkhojokobdgbkimhaodl?utm_source=redacstep-web&amp;utm_medium=homepage&amp;utm_content=plan" target="_blank" rel="noopener">Add to Chrome — Free</a>
-              <a class="btn btn-secondary" href="./privacy.html">Read the Privacy Guarantee →</a>
+              <a class="btn btn-secondary" href="./privacy.html">Privacy Guarantee →</a>
             </div>
             <p class="store-note">Free on Microsoft Edge Add-ons and the Chrome Web Store · <a class="nowrap" href="#chrome-caution">Chrome says “Proceed with caution”?</a></p>
           </div>
@@ -266,6 +285,7 @@
             <div class="price-val">$19 <span>solo</span> · $49 <span>5-seat team</span></div>
             <ul>
               <li>Unlimited steps per guide</li>
+              <li>Word (.docx) export</li>
               <li>Saved per-domain CSS auto-blur rules, company domains &amp; custom regex</li>
               <li>Full redacted Console &amp; 4xx/5xx HTTP logs + Playwright <code>.spec.ts</code></li>
               <li>White-label company logo, accent color &amp; remove footer</li>
@@ -323,5 +343,6 @@
       });
     })();
   </script>
+  <script src="./assets/install.js"></script>
 </body>
 </html>

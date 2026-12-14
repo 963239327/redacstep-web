@@ -30,6 +30,11 @@
     .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 8px; }
     .btn { display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 10px; font-weight: 800; font-size: 14.5px; text-decoration: none; }
     .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-secondary { background: var(--card); color: #fff; border: 1px solid var(--border); }
+    .install-note { color: var(--muted); font-size: 13.5px; margin: 14px 0 0; }
+    .install-mobile { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+    .install-mobile p { flex-basis: 100%; margin: 0 0 4px; color: #cbd5e1; }
+    .install-mobile button.btn { font-family: inherit; border: 1px solid transparent; cursor: pointer; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
     th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; vertical-align: top; overflow-wrap: anywhere; }
@@ -82,13 +87,14 @@
     </figure>
 
     <h2>What it finds on its own</h2>
-    <p>With Auto-Redact on, RedacStep looks for emails, card numbers that pass the Luhn check, US Social Security numbers, API keys from OpenAI, AWS and GitHub, JSON Web Tokens, database connection strings and internal IP addresses, and blurs currency amounts when you ask it to. With Names and addresses on, it also blurs the fields a page labels as a name, an address or a birth date.</p>
+    <p>With Auto-Redact on, RedacStep looks for emails, phone numbers, card numbers that pass the Luhn check, IBANs, ID numbers from the US, UK, China, India and Canada, API keys and tokens from services such as OpenAI, AWS, GitHub, Stripe and Slack, values labelled password, secret or token, JSON Web Tokens, database connection strings and internal IP addresses, and blurs currency amounts when you ask it to. With Names and addresses on, it also blurs the fields a page labels as a name, an address or a birth date.</p>
 
     <h2>Why blur first and not afterwards</h2>
     <ul>
       <li>The clear screenshot never exists, so it cannot end up in a chat, a ticket or a backup by mistake.</li>
       <li>Every screenshot gets the same rules, including the twentieth one you take in a hurry.</li>
       <li>Nothing leaves your computer: guides stay in your browser's storage, and the only request RedacStep makes is the optional Pro license check.</li>
+      <li>After each screenshot, RedacStep checks the image itself. A blur that did not make it in gets one more shot, and if that fails too, the step keeps no image rather than show the data.</li>
     </ul>
 
     <h2>When to blur by hand instead</h2>
@@ -110,5 +116,6 @@
       <a href="../privacy.html">Privacy Policy</a>
     </div>
   </footer>
+  <script src="../assets/install.js"></script>
 </body>
 </html>
