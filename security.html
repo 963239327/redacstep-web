@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For IT and Security Reviewers — RedacStep</title>
+  <meta name="description" content="Check on your own computer that RedacStep sends nothing but the optional Pro license check, see what its permissions are for and where its data lives, and deploy or restrict it in Chrome and Edge with policies." />
+  <link rel="canonical" href="https://963239327.github.io/redacstep-web/security.html" />
+  <link rel="icon" href="./assets/icon128.png" type="image/png" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1120; color: #f8fafc; line-height: 1.65;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 48px 20px 80px; }
+    a { color: #6ee7b7; }
+    h1 { font-size: 32px; margin: 12px 0 6px; }
+    h2 { font-size: 20px; margin: 28px 0 8px; color: #a7f3d0; }
+    h2:first-child { margin-top: 0; }
+    p, li { color: #cbd5e1; font-size: 15px; }
+    li { margin: 6px 0; }
+    .card {
+      background: #111827; border: 1px solid #334155; border-radius: 16px; padding: 28px 30px; margin-top: 20px;
+    }
+    code { background: #1e293b; padding: 2px 6px; border-radius: 5px; font-size: 13px; color: #f8fafc; overflow-wrap: anywhere; }
+    pre { background: #1e293b; border-radius: 10px; padding: 12px 14px; margin: 10px 0 14px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+    pre code { background: none; padding: 0; overflow-wrap: normal; }
+    @media (max-width: 480px) {
+      .wrap { padding-top: 32px; }
+      .card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="./">← Back to RedacStep</a>
+    <h1>For IT and security reviewers</h1>
+    <p style="color:#94a3b8;margin:0;">Updated: December 16, 2026</p>
+    <p>RedacStep records a task in Chrome or Edge as a step-by-step guide or a bug report, and blurs emails, keys and other sensitive data on the page before each screenshot. It has no account, no server and no analytics. We have no audit report to show you. Instead, this page shows how to check each claim on your own computer in a few minutes, and how to deploy or restrict RedacStep with your browser policies.</p>
+
+    <div class="card">
+      <h2 id="check">1. Check what leaves the computer</h2>
+      <p>Install RedacStep from your store (the IDs are under <a href="#deploy">Deploy and restrict</a>) and record on a page of made-up data, such as our <a href="./practice.html">practice page</a>.</p>
+      <ol>
+        <li><strong>Watch RedacStep's own traffic.</strong> Open <code>chrome://extensions</code> (in Edge, <code>edge://extensions</code>), turn on <strong>Developer mode</strong> and, on the RedacStep card, click <strong>service worker</strong> next to <em>Inspect views</em>. In the window that opens, choose <strong>Network</strong>. Record a guide: click the RedacStep icon, then <strong>Start Recording Tab</strong>, click a few times and press <strong>Finish &amp; Edit</strong>. Press <strong>F12</strong> in the Studio tab that opens, choose <strong>Network</strong> there too, and export the guide. Neither list shows a request to an <code>http</code> or <code>https</code> address.</li>
+        <li><strong>Capture everything the browser sends.</strong> Open <code>chrome://net-export</code> (<code>edge://net-export</code>), press <strong>Start Logging to Disk</strong>, record and export a guide, then press <strong>Stop Logging</strong>. The log is a JSON file that stays on your computer. Search it for <code>"initiator":"chrome-extension://</code> followed by RedacStep's ID: a request from RedacStep's service worker or its pages names it there, and recording and exporting add none. Its scripts in the page you record only blur and watch that page and send nothing; you can read them in its package (<a href="#releases">section 5</a>). Your browser's own traffic is in the log too, such as its update check for every extension you have installed.</li>
+        <li><strong>See the one request.</strong> In the Studio's <strong>🔑 License</strong> tab, enter a license key and press <strong>Verify &amp; Activate</strong>: the Studio's Network list shows one <code>POST</code> to <code>https://api.gumroad.com/v2/licenses/verify</code>, described below. With a valid key, the service worker's list then shows the same check once more, as it reads the new plan.</li>
+      </ol>
+
+      <h2 id="license-check">The Pro license check</h2>
+      <p>RedacStep asks Gumroad, which sells Pro, whether a key is valid only while a key is saved: when you press <strong>Verify &amp; Activate</strong>, and once in each browser session after that, because the answer is kept in memory only until you quit the browser. After a network error it asks again at most once a minute, when it needs to know the plan. The request is a <code>POST</code> to <code>https://api.gumroad.com/v2/licenses/verify</code> with the key, RedacStep's Gumroad product ID and permalink, and <code>increment_uses_count=false</code>. Like any web request, it also tells Gumroad your IP address and your browser's user agent. It never holds a guide, a screenshot, a page address, a log or your browsing history. Without a key there is no request at all, and if your network blocks <code>api.gumroad.com</code>, the free features keep working and the License tab says that Gumroad could not be reached.</p>
+      <p>Links you click in RedacStep (Help &amp; feedback, Get Pro, a store's review page) open a web page in a new tab, as any link does; the <a href="./privacy.html">privacy policy</a> says what their addresses carry. <strong>Write steps with AI</strong> (Pro, from version 0.3.4) uses the model built into Chrome and sends nothing for it. If that model is not on the computer yet, Chrome downloads it from Google the first time you use the button, as it does for any page that uses the model.</p>
+
+      <h2 id="permissions">2. Permissions</h2>
+      <p>RedacStep asks for <code>tabs</code>, <code>storage</code>, <code>scripting</code> and <code>activeTab</code>, and for access to every site (<code>&lt;all_urls&gt;</code>), because it cannot know in advance which site you will record, or which tabs and windows a recording will open. It uses them only on the tab you record or scan, the tabs and windows that recording opens and any tab you add to it. Section 4 of the <a href="./privacy.html#permissions">privacy policy</a> says what each one is for. It asks for no <code>cookies</code>, <code>webRequest</code>, <code>history</code>, <code>downloads</code>, <code>identity</code> or <code>nativeMessaging</code> permission. To keep it off some sites altogether, or to allow it only on the sites your team documents, set <a href="#deploy"><code>runtime_blocked_hosts</code></a>.</p>
+
+      <h2 id="data">3. Where data lives, and how to delete it</h2>
+      <p>Guides, screenshots, logs and settings stay in the browser profile on this computer, in RedacStep's own storage (<code>IndexedDB</code> and <code>chrome.storage.local</code>). Nothing is synced through the browser account. A guide leaves the computer only as a file that you export or back up, and goes only where you put that file. Delete a guide in the Studio; uninstalling RedacStep deletes everything it stored.</p>
+
+      <h2 id="deploy">4. Deploy and restrict it in Chrome and Edge</h2>
+      <p>Each store gave RedacStep its own ID:</p>
+      <ul>
+        <li>Chrome Web Store: <code>kekhhpfhpfeebkhojokobdgbkimhaodl</code> (<a href="https://chromewebstore.google.com/detail/kekhhpfhpfeebkhojokobdgbkimhaodl?utm_source=redacstep-web&amp;utm_medium=security&amp;utm_campaign=it" target="_blank" rel="noopener">listing</a>)</li>
+        <li>Microsoft Edge Add-ons: <code>eigafpcdhbokogadklgabhilfkhhjahp</code> (<a href="https://microsoftedge.microsoft.com/addons/detail/eigafpcdhbokogadklgabhilfkhhjahp?utm_source=redacstep-web&amp;utm_medium=security&amp;utm_campaign=it" target="_blank" rel="noopener">listing</a>)</li>
+      </ul>
+      <p><strong>Install it for everyone</strong> with the <code>ExtensionInstallForcelist</code> policy: an entry of the ID, a semicolon and the store's update URL. In Chrome:</p>
+      <pre><code>kekhhpfhpfeebkhojokobdgbkimhaodl;https://clients2.google.com/service/update2/crx</code></pre>
+      <p>In Edge:</p>
+      <pre><code>eigafpcdhbokogadklgabhilfkhhjahp;https://edge.microsoft.com/extensionwebstorebase/v1/crx</code></pre>
+      <p><strong>Keep it off sensitive sites</strong> with the <code>ExtensionSettings</code> policy. On a host in <code>runtime_blocked_hosts</code>, the browser stops RedacStep from interacting with the site, so it can neither blur nor record there. In Chrome:</p>
+      <pre><code>{
+  "kekhhpfhpfeebkhojokobdgbkimhaodl": {
+    "installation_mode": "force_installed",
+    "update_url": "https://clients2.google.com/service/update2/crx",
+    "runtime_blocked_hosts": ["*://*.bank.example", "*://hr.example.com"],
+    "minimum_version_required": "0.3.4"
+  }
+}</code></pre>
+      <p><strong>Or allow it only where your team records:</strong> block every host and allow those sites, up to 100 entries each.</p>
+      <pre><code>"runtime_blocked_hosts": ["*://*"],
+"runtime_allowed_hosts": ["*://*.support.example.com", "*://admin.example.com"]</code></pre>
+      <p>In Edge, use the Edge ID and <code>https://edge.microsoft.com/extensionwebstorebase/v1/crx</code> instead. <code>minimum_version_required</code> disables any older copy, so everyone runs the version you reviewed or a later one. Where both policies name RedacStep, <code>ExtensionSettings</code> wins. Each field is described in Google's <a href="https://support.google.com/chrome/a/answer/9867568" target="_blank" rel="noopener">Configure ExtensionSettings policy</a> and Microsoft's <a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-manage-extensions-ref-guide" target="_blank" rel="noopener">Detailed guide to the ExtensionSettings policy</a>, and the force-install list in <a href="https://chromeenterprise.google/policies/#ExtensionInstallForcelist" target="_blank" rel="noopener">Chrome's</a> and <a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#extensioninstallforcelist" target="_blank" rel="noopener">Edge's</a> policy lists.</p>
+
+      <h2 id="releases">5. What each store serves</h2>
+      <p>RedacStep is plain, unminified JavaScript with no build step, and its pages run only its own scripts (<code>script-src 'self'</code>), so the code you install is code you can read. Each store's package holds the files of our release package byte for byte. The store adds only an <code>update_url</code> line to <code>manifest.json</code> and its signature of every file in <code>_metadata/verified_contents.json</code> (compared on December 16, 2026). To read the code, download the package from the store's update URL and unzip it. A <code>.crx</code> file is a ZIP with the store's signature in front, which <code>unzip</code> skips with a warning:</p>
+      <pre><code>curl -L -o redacstep.crx "https://clients2.google.com/service/update2/crx?response=redirect&amp;prodversion=131.0.0.0&amp;acceptformat=crx2,crx3&amp;x=id%3Dkekhhpfhpfeebkhojokobdgbkimhaodl%26uc"
+unzip redacstep.crx -d redacstep</code></pre>
+      <p>From Edge Add-ons:</p>
+      <pre><code>curl -L -o redacstep-edge.crx "https://edge.microsoft.com/extensionwebstorebase/v1/crx?response=redirect&amp;x=id%3Deigafpcdhbokogadklgabhilfkhhjahp%26installsource%3Dondemand%26uc"
+unzip redacstep-edge.crx -d redacstep-edge</code></pre>
+      <p>The release packages the stores serve now, with their SHA-256. Our pack script rebuilds each of them byte for byte from its release tag:</p>
+      <ul>
+        <li><strong>0.3.4</strong>, on the Chrome Web Store: <code>99d2d28d2891f39234c1a38c946ba1d41802a6c86749591918f88f16ca2c7127</code></li>
+        <li><strong>0.3.3</strong>, on Microsoft Edge Add-ons: <code>7231bf3ac1eb4b80b4fcb91b237bac0bc8fc14dbb224bf9ed6d1f111a145eea4</code></li>
+      </ul>
+      <p>To compare a store's files with the release package itself, ask us for it (below).</p>
+
+      <h2 id="contact">6. Report a security problem</h2>
+      <p>Write to <a href="mailto:icodewoods@gmail.com?subject=RedacStep%20security">icodewoods@gmail.com</a>, the address on the <a href="./help.html#contact">help page</a>. Describe the problem and the steps to see it in words. Never send customer data, keys or screenshots of real pages.</p>
+    </div>
+  </div>
+</body>
+</html>
