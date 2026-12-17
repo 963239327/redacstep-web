@@ -77,10 +77,20 @@
     "minimum_version_required": "0.3.4"
   }
 }</code></pre>
+      <p>In Edge:</p>
+      <pre><code>{
+  "eigafpcdhbokogadklgabhilfkhhjahp": {
+    "installation_mode": "force_installed",
+    "update_url": "https://edge.microsoft.com/extensionwebstorebase/v1/crx",
+    "runtime_blocked_hosts": ["*://*.bank.example", "*://hr.example.com"],
+    "minimum_version_required": "0.3.3"
+  }
+}</code></pre>
+      <p><code>minimum_version_required</code> disables any older copy, force-installed ones included, so everyone runs the version you reviewed or a later one. Chrome and Edge each review a release on their own schedule, and a minimum that your store does not serve yet disables RedacStep on every computer until it does. Set it to the version your store serves, as <a href="#releases">section 5</a> lists, or leave it out.</p>
       <p><strong>Or allow it only where your team records:</strong> block every host and allow those sites, up to 100 entries each.</p>
       <pre><code>"runtime_blocked_hosts": ["*://*"],
 "runtime_allowed_hosts": ["*://*.support.example.com", "*://admin.example.com"]</code></pre>
-      <p>In Edge, use the Edge ID and <code>https://edge.microsoft.com/extensionwebstorebase/v1/crx</code> instead. <code>minimum_version_required</code> disables any older copy, so everyone runs the version you reviewed or a later one. Where both policies name RedacStep, <code>ExtensionSettings</code> wins. Each field is described in Google's <a href="https://support.google.com/chrome/a/answer/9867568" target="_blank" rel="noopener">Configure ExtensionSettings policy</a> and Microsoft's <a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-manage-extensions-ref-guide" target="_blank" rel="noopener">Detailed guide to the ExtensionSettings policy</a>, and the force-install list in <a href="https://chromeenterprise.google/policies/#ExtensionInstallForcelist" target="_blank" rel="noopener">Chrome's</a> and <a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#extensioninstallforcelist" target="_blank" rel="noopener">Edge's</a> policy lists.</p>
+      <p>Where both policies name RedacStep, <code>ExtensionSettings</code> wins. Each field is described in Google's <a href="https://support.google.com/chrome/a/answer/9867568" target="_blank" rel="noopener">Configure ExtensionSettings policy</a> and Microsoft's <a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-manage-extensions-ref-guide" target="_blank" rel="noopener">Detailed guide to the ExtensionSettings policy</a>, and the force-install list in <a href="https://chromeenterprise.google/policies/#ExtensionInstallForcelist" target="_blank" rel="noopener">Chrome's</a> and <a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#extensioninstallforcelist" target="_blank" rel="noopener">Edge's</a> policy lists.</p>
 
       <h2 id="releases">5. What each store serves</h2>
       <p>RedacStep is plain, unminified JavaScript with no build step, and its pages run only its own scripts (<code>script-src 'self'</code>), so the code you install is code you can read. Each store's package holds the files of our release package byte for byte. The store adds only an <code>update_url</code> line to <code>manifest.json</code> and its signature of every file in <code>_metadata/verified_contents.json</code> (compared on December 16, 2026). To read the code, download the package from the store's update URL and unzip it. A <code>.crx</code> file is a ZIP with the store's signature in front, which <code>unzip</code> skips with a warning:</p>
