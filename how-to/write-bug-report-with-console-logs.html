@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How to write a bug report with steps, screenshots and console logs</title>
-  <meta name="description" content="A useful bug report has steps, expected and actual results, screenshots and the browser's errors. Record them in one pass in Chrome or Edge, secrets removed." />
+  <title>Bug report example and template: steps, expected vs actual, console logs</title>
+  <meta name="description" content="A filled bug report example and a blank Markdown template to copy: steps to reproduce, expected vs actual, environment and errors, secrets redacted." />
   <link rel="canonical" href="https://963239327.github.io/redacstep-web/how-to/write-bug-report-with-console-logs.html" />
-  <meta property="og:title" content="How to write a bug report with steps, screenshots and console logs" />
-  <meta property="og:description" content="A useful bug report has steps, expected and actual results, screenshots and the browser's errors. Record them in one pass in Chrome or Edge, secrets removed." />
+  <meta property="og:title" content="Bug report example and template: steps, expected vs actual, console logs" />
+  <meta property="og:description" content="A filled bug report example and a blank Markdown template to copy: steps to reproduce, expected vs actual, environment and errors, secrets redacted." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://963239327.github.io/redacstep-web/how-to/write-bug-report-with-console-logs.html" />
   <meta property="og:image" content="https://963239327.github.io/redacstep-web/assets/og-card-1200x630.png" />
@@ -58,6 +58,8 @@
     figure { margin: 28px 0 8px; }
     figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; }
     figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+    .report { display: block; width: 100%; max-width: 760px; margin: 12px 0; padding: 14px 16px; background: var(--surface); color: #e2e8f0; border: 1px solid var(--border); border-radius: 10px; font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; resize: vertical; }
+    label.muted { display: block; margin-top: 12px; }
   </style>
 </head>
 <body>
@@ -68,8 +70,79 @@
     </div>
   </header>
   <main class="container">
-    <h1>How to write a bug report with steps, screenshots and console logs</h1>
-    <p class="lead">A bug report a developer can act on has a one-line summary, numbered steps to reproduce, what you expected, what happened instead, and evidence: screenshots and the errors the browser logged. In Bug Repro mode RedacStep records all of it while you reproduce the bug once, takes emails, keys and tokens out of the screenshots and the logs, and gives you the report as GitHub issue Markdown or Jira markup.</p>
+    <h1>Bug report example and template: steps, expected vs actual, console logs</h1>
+    <p class="lead">A bug report a developer can act on has a one-line summary, what you expected, what happened instead, the environment, numbered steps to reproduce and the errors the browser logged. Below is a real one to read and a blank one to copy. RedacStep fills most of it in: in Bug Repro mode it records the steps, screenshots and errors while you reproduce the bug once, takes emails, keys and tokens out, and copies the report as GitHub issue Markdown or Jira markup.</p>
+
+    <h2 id="example">A bug report example</h2>
+    <p>RedacStep's free GitHub issue export of one bug on the practice page, where the Cause an error button logs an email and an API key to the console and requests a file that is not there:</p>
+    <pre class="report"><code># Cause an error: the report request fails with HTTP 404
+
+Expected: the report loads. Actual: the status line says &quot;The report request failed with HTTP 404, on purpose.&quot; First console error, as Studio shows it: Payment sync failed for [EMAIL_1] with key [OPENAI_KEY_1]
+
+&gt; **Privacy Audit:** Processed 100% locally in-browser (0 cloud uploads) · Blurred: EMAIL: 1 · OPENAI_KEY: 1
+
+## Environment
+| Property | Value |
+| --- | --- |
+| Start URL | `https://963239327.github.io/redacstep-web/practice.html` |
+| Viewport | `1280x800` |
+| Platform | `Win32` |
+| Browser | `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36` |
+
+## Steps to Reproduce
+
+### 1. Click &quot;Cause an error&quot;
+Clicked once, in the Bug Repro mode card.
+- Page: `https://963239327.github.io/redacstep-web/practice.html`
+- *(Screenshot not in this text: use Download .zip or Copy image in RedacStep)*
+
+### 2. Result
+The report never loads; the status line says the request failed.
+- Page: `https://963239327.github.io/redacstep-web/practice.html`
+- *(Screenshot not in this text: use Download .zip or Copy image in RedacStep)*
+
+## Captured Diagnostics (Auto-Redacted)
+
+- Console / Runtime Errors: **1**
+- Failed Network Requests (`4xx`/`5xx`/network): **1**
+
+&gt; *Upgrade to RedacStep Pro to export full auto-redacted stack traces, failed HTTP request details, and Playwright repro specs.*
+
+---
+*Captured 100% locally (0 cloud uploads) with [RedacStep](https://963239327.github.io/redacstep-web/?ref=export-md)*
+</code></pre>
+    <ul>
+      <li>You write the title, the Expected and Actual summary and the step notes. The error line in the summary is copied from Studio, which shows the first captured error with [EMAIL_1] and [OPENAI_KEY_1] in place of the email and the key.</li>
+      <li>RedacStep records the privacy line, the environment table, each step's title, page and screenshot, and how many console errors and failed requests the page had.</li>
+      <li>The screenshots go as image files: Download .zip puts the report and its images folder together, Copy image pastes one step at a time.</li>
+    </ul>
+
+    <h2 id="template">A blank bug report template</h2>
+    <p>Click in the box, select all (Ctrl+A, or Command+A on a Mac) and copy it into a new issue. Its headings are the ones RedacStep's GitHub issue export writes, so a typed report and a recorded one read the same.</p>
+    <label class="muted" for="blank-template">Blank bug report template in Markdown</label>
+    <textarea id="blank-template" class="report" readonly spellcheck="false" rows="22"># &lt;What breaks, and where, in one line&gt;
+
+Expected: &lt;what should happen&gt;. Actual: &lt;what happens instead&gt;.
+
+## Environment
+| Property | Value |
+| --- | --- |
+| Start URL | `&lt;the page step 1 starts on&gt;` |
+| Browser | `&lt;browser and version&gt;` |
+| Platform | `&lt;operating system&gt;` |
+
+## Steps to Reproduce
+
+### 1. &lt;first action&gt;
+
+### 2. &lt;next action&gt;
+
+## Captured Diagnostics (Auto-Redacted)
+
+- Console / Runtime Errors: &lt;the error, with emails, tokens and keys replaced&gt;
+- Failed Network Requests (`4xx`/`5xx`/network): &lt;method, address and status&gt;
+</textarea>
+    <p>Next time, let RedacStep record it: the steps, screenshots, environment and errors are filled in while you reproduce the bug once.</p>
     <div class="cta-row"><a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/eigafpcdhbokogadklgabhilfkhhjahp?utm_source=seo-write-bug-report-with-console-logs&amp;utm_medium=how-to&amp;utm_content=install" target="_blank" rel="noopener">Add to Microsoft Edge, free</a><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/kekhhpfhpfeebkhojokobdgbkimhaodl?utm_source=seo-write-bug-report-with-console-logs&amp;utm_medium=how-to&amp;utm_content=install" target="_blank" rel="noopener">Add to Chrome, free</a></div>
     <p class="muted">Free plan with no account, up to 15 steps a guide. Pro is $19 once for one person or $49 once for a team of five.</p>
 
@@ -86,20 +159,11 @@
       <figcaption>The page logged an email and an API key; the report keeps [EMAIL_1] and [OPENAI_KEY_1] instead.</figcaption>
     </figure>
 
-    <h2>A bug report template</h2>
-    <ul>
-      <li>Summary: what breaks and where, in one line.</li>
-      <li>Environment: the browser and its version, the operating system, the account or plan.</li>
-      <li>Steps to reproduce: numbered, starting from a page anyone on the team can open.</li>
-      <li>Expected result and actual result, one line each.</li>
-      <li>Evidence: a screenshot of each step, the console errors and the failed requests.</li>
-    </ul>
-
     <h2>Keep secrets out of the logs</h2>
     <p>Console errors and request addresses often carry an email, a session token or an API key. RedacStep replaces each one with a placeholder such as [EMAIL_1] before the report is stored, so the report can go into a tracker the whole company reads.</p>
 
     <h2>Free and Pro</h2>
-    <p>On the free plan the report holds the steps, the screenshots and the first captured error. Pro keeps every captured error and failed request, and also exports a Playwright .spec.ts skeleton of the steps. Pro is $19 once for one person or $49 once for a team of five.</p>
+    <p>On the free plan the report holds the steps, the screenshots and how many errors and failed requests were captured, and Studio shows the first error, redacted, to copy into the summary. Pro puts every captured error and failed request into the report, and also exports a Playwright .spec.ts skeleton of the steps. Pro is $19 once for one person or $49 once for a team of five.</p>
 
     <h2>More guides</h2>
     <ul>
