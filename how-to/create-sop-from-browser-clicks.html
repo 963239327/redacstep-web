@@ -58,6 +58,10 @@
     figure { margin: 28px 0 8px; }
     figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; }
     figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+    ol.walkthrough { padding-left: 0; list-style: none; }
+    ol.walkthrough figure { margin: 18px 0 26px; }
+    ol.walkthrough figcaption { color: #cbd5e1; font-size: 14.5px; }
+    ol.walkthrough figcaption strong { color: #fff; }
   </style>
 </head>
 <body>
@@ -70,6 +74,46 @@
   <main class="container">
     <h1>How to create an SOP document from your browser clicks</h1>
     <p class="lead">An SOP (standard operating procedure) for a web task is a numbered list of steps, each with a screenshot that shows where to click. Instead of taking, cropping and pasting each screenshot by hand, record the task once: RedacStep turns every click into a numbered step with its own screenshot, blurs customer data first, and exports the result as Markdown, one offline HTML file or a PDF.</p>
+
+    <h2 id="example">Example: a refund SOP, blurred, as a Word document</h2>
+    <p>A support lead recorded how to answer a “where is my refund?” ticket on RedacStep’s practice page of made-up customer data, wrote a note for each step, boxed where to look and saved the guide with the Studio’s Word button. Here are its four steps as the document shows them. Download the .docx and open it in Word, Google Docs or LibreOffice to edit it the way a colleague would.</p>
+    <ol class="walkthrough">
+      <li>
+        <figure>
+          <img src="../examples/refund-sop-step-01.jpg" alt="Step 1: Open the refund request" width="1640" height="1626" loading="lazy" />
+          <figcaption><strong>1. Open the refund request</strong><br />Note the order number and when the customer wrote.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <img src="../examples/refund-sop-step-02.jpg" alt="Step 2: Find the customer in Customers" width="1640" height="1626" loading="lazy" />
+          <figcaption><strong>2. Find the customer in Customers</strong><br />Check the plan and balance in their row before you answer.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <img src="../examples/refund-sop-step-03.jpg" alt="Step 3: Check the card the refund goes back to" width="1640" height="1626" loading="lazy" />
+          <figcaption><strong>3. Check the card the refund goes back to</strong><br />A refund always goes back to the card on file.<br />WARNING: Never ask the customer to send a card number in the ticket.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <img src="../examples/refund-sop-step-04.jpg" alt="Step 4: Reply with the date and the timeline" width="1640" height="1626" loading="lazy" />
+          <figcaption><strong>4. Reply with the date and the timeline</strong><br />Say the day the refund went out and how long the bank takes.<br />TIP: Cards take 3 to 5 business days. Offer to check again after that.</figcaption>
+        </figure>
+      </li>
+    </ol>
+    <p><a class="btn btn-secondary" href="../examples/refund-sop.docx" download>Download the Word document (.docx, 555 KB)</a></p>
+    <ul>
+      <li>The customer’s name, email, phone number and card were blurred on the page before each screenshot, so no picture in the file holds them in clear text. The line under the summary counts what was blurred.</li>
+      <li>The file holds no author, company or computer name: only the guide, its pictures and a RedacStep line at the end.</li>
+      <li>It says “Pro preview: practice guide” under the title. Word export is a Pro feature, and the free plan gets it only on the practice page.</li>
+    </ul>
+
+    <h2 id="try-free">Try it free on the same ticket</h2>
+    <p>Install RedacStep, open the practice page and record the same ticket: everything stays on your computer and there is no account. On the practice page the free plan saves Word too, marked as a Pro preview, so you can check the document before you pay.</p>
+    <p>On your own pages the free plan records up to 15 steps a guide and exports Markdown, offline HTML and PDF. Word export of your own guides is Pro: $19 once for one person or $49 once for a team of five.</p>
+    <p><a href="../practice.html">Open the practice page</a> · <a href="../#pricing">Compare Free and Pro</a></p>
     <div class="cta-row"><a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/eigafpcdhbokogadklgabhilfkhhjahp?utm_source=seo-create-sop-from-browser-clicks&amp;utm_medium=how-to&amp;utm_content=install" target="_blank" rel="noopener">Add to Microsoft Edge, free</a><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/kekhhpfhpfeebkhojokobdgbkimhaodl?utm_source=seo-create-sop-from-browser-clicks&amp;utm_medium=how-to&amp;utm_content=install" target="_blank" rel="noopener">Add to Chrome, free</a></div>
     <p class="muted">Free plan with no account, up to 15 steps a guide. Pro is $19 once for one person or $49 once for a team of five.</p>
 
