@@ -53,7 +53,7 @@
       <p>Links you click in RedacStep (Help &amp; feedback, Get Pro, a store's review page) open a web page in a new tab, as any link does; the <a href="./privacy.html">privacy policy</a> says what their addresses carry. <strong>Write steps with AI</strong> (Pro, from version 0.3.4) uses the model built into Chrome and sends nothing for it. If that model is not on the computer yet, Chrome downloads it from Google the first time you use the button, as it does for any page that uses the model.</p>
 
       <h2 id="permissions">2. Permissions</h2>
-      <p>RedacStep asks for <code>tabs</code>, <code>storage</code>, <code>scripting</code> and <code>activeTab</code>, and for access to every site (<code>&lt;all_urls&gt;</code>), because it cannot know in advance which site you will record, or which tabs and windows a recording will open. It uses them only on the tab you record or scan, the tabs and windows that recording opens and any tab you add to it. Section 4 of the <a href="./privacy.html#permissions">privacy policy</a> says what each one is for. It asks for no <code>cookies</code>, <code>webRequest</code>, <code>history</code>, <code>downloads</code>, <code>identity</code> or <code>nativeMessaging</code> permission. To keep it off some sites altogether, or to allow it only on the sites your team documents, set <a href="#deploy"><code>runtime_blocked_hosts</code></a>.</p>
+      <p>RedacStep installs with <code>storage</code>, <code>scripting</code> and <code>activeTab</code>, which the browser's install dialog does not even list. The first time you press <em>Start Recording Tab</em>, <em>Scan</em> or <em>Copy redacted screenshot</em>, it asks for access to every site (<code>&lt;all_urls&gt;</code>), because it cannot know in advance which site you will record, or which tabs and windows a recording will open; refuse, and it records, scans and copies nothing. It uses that access only on the tab you record or scan, the tabs and windows that recording opens and any tab you add to it. Section 4 of the <a href="./privacy.html#permissions">privacy policy</a> says what each one is for. It asks for no <code>cookies</code>, <code>webRequest</code>, <code>history</code>, <code>downloads</code>, <code>identity</code> or <code>nativeMessaging</code> permission. To keep it off some sites altogether, or to allow it only on the sites your team documents, set <a href="#deploy"><code>runtime_blocked_hosts</code></a>.</p>
 
       <h2 id="data">3. Where data lives, and how to delete it</h2>
       <p>Guides, screenshots, logs and settings stay in the browser profile on this computer, in RedacStep's own storage (<code>IndexedDB</code> and <code>chrome.storage.local</code>). Nothing is synced through the browser account. A guide leaves the computer only as a file that you export or back up, and goes only where you put that file. Delete a guide in the Studio; uninstalling RedacStep deletes everything it stored.</p>
@@ -68,13 +68,14 @@
       <pre><code>kekhhpfhpfeebkhojokobdgbkimhaodl;https://clients2.google.com/service/update2/crx</code></pre>
       <p>In Edge:</p>
       <pre><code>eigafpcdhbokogadklgabhilfkhhjahp;https://edge.microsoft.com/extensionwebstorebase/v1/crx</code></pre>
+      <p>A copy installed this way still asks each person once for access to every site, at their first Start, Scan or Copy: no policy grants that access in advance. Sites in <code>runtime_blocked_hosts</code> stay closed to it after they allow it.</p>
       <p><strong>Keep it off sensitive sites</strong> with the <code>ExtensionSettings</code> policy. On a host in <code>runtime_blocked_hosts</code>, the browser stops RedacStep from interacting with the site, so it can neither blur nor record there. In Chrome:</p>
       <pre><code>{
   "kekhhpfhpfeebkhojokobdgbkimhaodl": {
     "installation_mode": "force_installed",
     "update_url": "https://clients2.google.com/service/update2/crx",
     "runtime_blocked_hosts": ["*://*.bank.example", "*://hr.example.com"],
-    "minimum_version_required": "0.3.6"
+    "minimum_version_required": "0.3.14"
   }
 }</code></pre>
       <p>In Edge:</p>
@@ -83,7 +84,7 @@
     "installation_mode": "force_installed",
     "update_url": "https://edge.microsoft.com/extensionwebstorebase/v1/crx",
     "runtime_blocked_hosts": ["*://*.bank.example", "*://hr.example.com"],
-    "minimum_version_required": "0.3.4"
+    "minimum_version_required": "0.3.14"
   }
 }</code></pre>
       <p><code>minimum_version_required</code> disables any older copy, force-installed ones included, so everyone runs the version you reviewed or a later one. Chrome and Edge each review a release on their own schedule, and a minimum that your store does not serve yet disables RedacStep on every computer until it does. Set it to the version your store serves, as <a href="#releases">section 5</a> lists, or leave it out.</p>
@@ -92,8 +93,12 @@
 "runtime_allowed_hosts": ["*://*.support.example.com", "*://admin.example.com"]</code></pre>
       <p>Where both policies name RedacStep, <code>ExtensionSettings</code> wins. Each field is described in Google's <a href="https://support.google.com/chrome/a/answer/9867568" target="_blank" rel="noopener">Configure ExtensionSettings policy</a> and Microsoft's <a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-manage-extensions-ref-guide" target="_blank" rel="noopener">Detailed guide to the ExtensionSettings policy</a>, and the force-install list in <a href="https://chromeenterprise.google/policies/#ExtensionInstallForcelist" target="_blank" rel="noopener">Chrome's</a> and <a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#extensioninstallforcelist" target="_blank" rel="noopener">Edge's</a> policy lists.</p>
 
+      <p id="markers"><strong>Mark what it must blur</strong> in your own apps with <code>data-redacstep-private</code> on any element. RedacStep also reads the markers your session-replay and analytics tools already use, and blurs each marked element whole before every screenshot, whatever text, fields or images it holds: Sentry <code>.sentry-mask</code>, <code>.sentry-block</code>, <code>[data-sentry-mask]</code>, <code>[data-sentry-block]</code>; Datadog <code>data-dd-privacy="mask"</code> or <code>"hidden"</code>, <code>.dd-privacy-mask</code>, <code>.dd-privacy-hidden</code>, and only the fields inside <code>data-dd-privacy="mask-user-input"</code>; FullStory <code>.fs-mask</code>, <code>.fs-exclude</code>, <code>.fs-block</code>; LogRocket <code>[data-private]</code>; Microsoft Clarity <code>[data-clarity-mask]</code>; Hotjar <code>[data-hj-suppress]</code>, <code>[data-hj-masked]</code>; PostHog <code>.ph-no-capture</code>; Mixpanel <code>.mp-mask</code>, <code>.mp-block</code>; New Relic <code>.nr-mask</code>, <code>.nr-block</code>, <code>[data-nr-mask]</code>, <code>[data-nr-block]</code>; rrweb <code>.rr-block</code>, <code>.rr-mask</code>; Heap <code>[data-heap-redact-text]</code>; Amplitude <code>[data-amp-mask]</code>, <code>.amp-block</code>, <code>[data-amp-block]</code>; OpenReplay <code>[data-openreplay-obscured]</code>, <code>[data-openreplay-hidden]</code>; Contentsquare <code>[data-cs-mask]</code>, <code>[data-cs-encrypt]</code>; Matomo <code>[data-matomo-mask]</code>; Jam <code>[data-jam-blur]</code>. Markers only add blur: no unmask marker or page attribute removes a blur RedacStep sets, and <code>data-private="false"</code>, <code>data-clarity-mask="false"</code> and <code>data-jam-blur="no"</code> mark nothing. A step title names a marked element as <code>[SITE_PRIVATE]</code>, never by its text.</p>
+
+      <p id="strict"><strong>Promise that no page content shows</strong> with Strict: export a rules file with <strong>🔒 Strict</strong> on (Pro), and each person imports it once, on any plan. Strict blurs all page text, every field that shows a value and each picture, canvas and video larger than an icon before every screenshot, whatever its format. Only the captions of buttons, tabs, menu items and expandable summaries; links in navigation, menus, breadcrumbs and tab lists; form labels, legends, the terms of a description list and the placeholders of empty fields; and column and row headers stay readable; a row header in a table with a header row and a caption over 48 characters are blurred as content, and the detectors still blur what they find in a kept caption. Step titles quote only those captions and name a page by its host. Exports carry the line "Recorded in Strict mode" when every screenshot was taken in Strict, so a reviewer can check. Text a style sheet adds to a page is not read.</p>
+
       <h2 id="releases">5. What each store serves</h2>
-      <p>RedacStep is plain, unminified JavaScript with no build step, and its pages run only its own scripts (<code>script-src 'self'</code>), so the code you install is code you can read. Each store's package holds the files of our release package byte for byte. The store adds only an <code>update_url</code> line to <code>manifest.json</code>, which Edge also saves with Windows line endings, and its signature of every file in <code>_metadata/verified_contents.json</code> (compared on December 18, 2026). To read the code, download the package from the store's update URL and unzip it. A <code>.crx</code> file is a ZIP with the store's signature in front, which <code>unzip</code> skips with a warning:</p>
+      <p>RedacStep is plain, unminified JavaScript with no build step, and its pages run only its own scripts (<code>script-src 'self'</code>), so the code you install is code you can read. Each store's package holds the files of our release package byte for byte. The store adds only an <code>update_url</code> line to <code>manifest.json</code>, which Edge also saves with Windows line endings, and its signature of every file in <code>_metadata/verified_contents.json</code> (compared on December 26, 2026). To read the code, download the package from the store's update URL and unzip it. A <code>.crx</code> file is a ZIP with the store's signature in front, which <code>unzip</code> skips with a warning:</p>
       <pre><code>curl -L -o redacstep.crx "https://clients2.google.com/service/update2/crx?response=redirect&amp;prodversion=131.0.0.0&amp;acceptformat=crx2,crx3&amp;x=id%3Dkekhhpfhpfeebkhojokobdgbkimhaodl%26uc"
 unzip redacstep.crx -d redacstep</code></pre>
       <p>From Edge Add-ons:</p>
@@ -101,8 +106,8 @@ unzip redacstep.crx -d redacstep</code></pre>
 unzip redacstep-edge.crx -d redacstep-edge</code></pre>
       <p>The release packages the stores serve now, with their SHA-256. Our pack script rebuilds each of them byte for byte from its release tag:</p>
       <ul>
-        <li><strong>0.3.6</strong>, on the Chrome Web Store: <code>3bb07866e91f7f56935857a80e31cc051f6b6576ed487b641bdb5a305475a4da</code></li>
-        <li><strong>0.3.4</strong>, on Microsoft Edge Add-ons: <code>99d2d28d2891f39234c1a38c946ba1d41802a6c86749591918f88f16ca2c7127</code></li>
+        <li><strong>0.3.14</strong>, on the Chrome Web Store: <code>0d9c2393300b433855d24cddcf0cffe8d99f4d38b673751d3f28cf4d9826018a</code></li>
+        <li><strong>0.3.14</strong>, on Microsoft Edge Add-ons: <code>0d9c2393300b433855d24cddcf0cffe8d99f4d38b673751d3f28cf4d9826018a</code></li>
       </ul>
       <p>To compare a store's files with the release package itself, ask us for it (below).</p>
 

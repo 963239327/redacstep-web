@@ -1,12 +1,12 @@
 // Install buttons that fit the visitor (#70). Desktop Chromium browsers get the Chrome Web Store button first. Desktop Edge
-// gets the Edge button first only once Edge Add-ons serves the build Chrome serves: while EDGE_BEHIND is true (#263), Edge
-// visitors get the Chrome Web Store first, Edge Add-ons second and a line on Edge's "Allow extensions from other stores"
-// prompt; set it to false when Edge serves the current tag (#196). Safari and Firefox read which browsers work; phones and tablets, which cannot install an extension, get
+// gets the Edge button first, since Edge Add-ons serves the build Chrome serves (#196). Set EDGE_BEHIND to true if Edge Add-ons
+// falls far behind again (#263): Edge visitors then get the Chrome Web Store first, Edge Add-ons second and a line on Edge's
+// "Allow extensions from other stores" prompt. Safari and Firefox read which browsers work; phones and tablets, which cannot install an extension, get
 // a way to send the homepage to a computer, tagged ?ref=<incoming ref, else site>-mobile so the stores count those
 // visits (#44). No request, cookie or storage: like the rest of the site, it sends nothing.
 (function () {
   var HOME = 'https://963239327.github.io/redacstep-web/';
-  var EDGE_BEHIND = true;
+  var EDGE_BEHIND = false;
   var nav = navigator;
   var ua = nav.userAgent || '';
   var hints = nav.userAgentData;

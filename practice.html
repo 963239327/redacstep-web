@@ -86,7 +86,7 @@
   <main class="container">
     <span class="notice">Every name, number and key on this page is made up.</span>
     <h1>Acme Support Admin</h1>
-    <p class="lead">Try RedacStep here before you use it on real customer pages. Press <strong>Start Recording Tab</strong> in RedacStep, click three things, then <strong>Finish &amp; Edit</strong>: the customer names (in the table and the ticket thread), address, emails, phone numbers, card, bank account, keys and IP address are blurred before every screenshot, on this computer.</p>
+    <p class="lead">Try RedacStep here before you use it on real customer pages. Press <strong>Start Recording Tab</strong> in RedacStep, click three things, then <strong>Finish &amp; Edit</strong>: the customer names (in the table and the ticket thread), address, emails, phone numbers, card, bank account, ID numbers, keys and IP address are blurred before every screenshot, on this computer.</p>
 
     <section class="card">
       <h2>Customers</h2>
@@ -106,11 +106,13 @@
 
     <div class="grid">
       <section class="card">
-        <h2>Payment on file</h2>
+        <h2>On file</h2>
         <dl>
           <dt>Card</dt><dd>4242 4242 4242 4242</dd>
           <dt>IBAN</dt><dd>GB82 WEST 1234 5698 7654 32</dd>
           <dt>Tax ID</dt><dd>123-45-6789</dd>
+          <dt>Member ID</dt><dd>XJH448810293</dd>
+          <dt>Passport no.</dt><dd>X12345678</dd>
           <dt>Last invoice</dt><dd>$1,284.00</dd>
         </dl>
       </section>
@@ -171,6 +173,11 @@
       <p class="lead">Record in Bug Repro mode and press the button: the report gets the console error and the failed request, redacted the same way.</p>
       <button id="causeError" class="btn btn-secondary" type="button">Cause an error</button>
       <p id="errorStatus" class="status" role="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Strict mode</h2>
+      <p class="lead">May your team show no customer data at all? Turn on <strong>🔒 Strict</strong> in RedacStep: everything but the buttons, tabs, menus, labels and headers is blurred, whatever its format.</p>
     </section>
   </main>
 
