@@ -1,9 +1,12 @@
-// Install buttons that fit the visitor (#70). Desktop Edge gets the Edge button first and other Chromium browsers the
-// Chrome button; Safari and Firefox read which browsers work; phones and tablets, which cannot install an extension, get
+// Install buttons that fit the visitor (#70). Desktop Chromium browsers get the Chrome Web Store button first. Desktop Edge
+// gets the Edge button first only once Edge Add-ons serves the build Chrome serves: while EDGE_BEHIND is true (#263), Edge
+// visitors get the Chrome Web Store first, Edge Add-ons second and a line on Edge's "Allow extensions from other stores"
+// prompt; set it to false when Edge serves the current tag (#196). Safari and Firefox read which browsers work; phones and tablets, which cannot install an extension, get
 // a way to send the homepage to a computer, tagged ?ref=<incoming ref, else site>-mobile so the stores count those
 // visits (#44). No request, cookie or storage: like the rest of the site, it sends nothing.
 (function () {
   var HOME = 'https://963239327.github.io/redacstep-web/';
+  var EDGE_BEHIND = true;
   var nav = navigator;
   var ua = nav.userAgent || '';
   var hints = nav.userAgentData;
@@ -57,6 +60,27 @@
     if (!group.parent.children.length) group.parent.remove();
   }
 
+  // Inside the store note under the buttons where there is one, else a note of its own after them.
+  function edgeNote(group) {
+    var after = group.parent.nextElementSibling;
+    var note = after && after.classList.contains('store-note') ? after : null;
+    if (note) {
+      note.appendChild(document.createElement('br'));
+    } else {
+      note = document.createElement('p');
+      note.className = 'install-note';
+      group.parent.parentNode.insertBefore(note, after);
+    }
+    var tip = document.createElement('span');
+    tip.className = 'edge-note';
+    var button = document.createElement('em');
+    button.textContent = 'Allow extensions from other stores';
+    tip.appendChild(document.createTextNode('In Edge, press '));
+    tip.appendChild(button);
+    tip.appendChild(document.createTextNode(' when the Chrome Web Store asks.'));
+    note.appendChild(tip);
+  }
+
   groups.forEach(function (group) {
     if (mobile) return phone(group);
     if (!chromium) {
@@ -65,12 +89,13 @@
       note.textContent = 'RedacStep runs in desktop Chrome, Edge, Brave, Arc and other Chromium browsers.';
       return group.parent.parentNode.insertBefore(note, group.parent);
     }
-    var host = edge ? 'microsoftedge.microsoft.com' : 'chromewebstore.google.com';
+    var host = edge && !EDGE_BEHIND ? 'microsoftedge.microsoft.com' : 'chromewebstore.google.com';
     var first = group.links.filter(function (a) { return a.getAttribute('href').indexOf('https://' + host + '/') === 0; })[0];
     if (!first) return;
     if (first !== group.links[0]) group.parent.insertBefore(first, group.links[0]);
     group.links.forEach(function (a) {
       if (a !== first) a.classList.replace('btn-primary', 'btn-secondary');
     });
+    if (edge && EDGE_BEHIND) edgeNote(group);
   });
 })();
