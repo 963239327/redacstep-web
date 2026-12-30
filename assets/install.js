@@ -54,7 +54,9 @@
     mail.href = 'mailto:?subject=' + encodeURIComponent('RedacStep for my computer') + '&body=' + encodeURIComponent(link);
     mail.textContent = 'Email me the link';
     box.appendChild(mail);
-    group.parent.parentNode.insertBefore(box, group.parent);
+    // A row that opens with another button, such as the homepage's sample guide (#311), keeps it first.
+    var leads = group.links.indexOf(group.parent.firstElementChild) < 0;
+    group.parent.parentNode.insertBefore(box, leads ? group.parent.nextSibling : group.parent);
     // Removed, not hidden: a store page cannot install anything on a phone or tablet.
     group.links.forEach(function (a) { a.remove(); });
     if (!group.parent.children.length) group.parent.remove();

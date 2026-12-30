@@ -57,6 +57,14 @@
     .hero { padding: 64px 0 36px; text-align: center; }
     .hero h1 { font-size: clamp(30px, 4.6vw, 50px); line-height: 1.14; margin: 16px auto 14px; max-width: 860px; letter-spacing: -0.7px; }
     .hero p { color: #cbd5e1; font-size: 18px; max-width: 720px; margin: 0 auto 28px; }
+    /* A phone's first screen reaches the sample guide button (#311) */
+    @media (max-width: 480px) {
+      .nav { padding-top: 10px; padding-bottom: 10px; row-gap: 6px; }
+      .hero { padding-top: 20px; }
+      .hero .pill { font-size: 11px; padding: 4px 10px; }
+      .hero h1 { font-size: 27px; margin: 12px auto 10px; }
+      .hero > p:not(.compare-note) { font-size: 16px; line-height: 1.5; margin-bottom: 18px; }
+    }
     .store-note { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
     .hero .store-note { color: var(--muted); font-size: 14px; margin: 14px auto 0; }
     .nowrap { white-space: nowrap; }
@@ -69,9 +77,11 @@
     }
     .btn:hover { transform: translateY(-1px); }
     .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-sample { color: #6ee7b7; border-color: var(--accent); }
     .btn-secondary { background: var(--card); color: #fff; border-color: var(--border); }
     .install-note { color: var(--muted); font-size: 13.5px; margin: 14px 0 0; }
     .install-mobile { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+    .hero .install-mobile { justify-content: center; }
     .install-mobile p { flex-basis: 100%; margin: 0 0 4px; color: #cbd5e1; }
     .install-mobile button.btn { font-family: inherit; border: 1px solid transparent; cursor: pointer; }
     .btn-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border-color: rgba(245, 158, 11, 0.5); }
@@ -82,8 +92,8 @@
       border: 1px solid rgba(148, 163, 184, 0.35); box-shadow: 0 28px 70px rgba(2, 6, 23, 0.7);
     }
     .hero-shot img { display: block; width: 100%; height: auto; }
-    .hero .sample-note { color: var(--muted); font-size: 15px; margin: 16px auto 0; }
-    .sample-note a { display: inline-block; padding: 4px 0; color: #6ee7b7; font-weight: 700; }
+    .hero .compare-note { color: var(--muted); font-size: 15px; margin: 16px auto 0; }
+    .compare-note a { display: inline-block; padding: 4px 0; color: #6ee7b7; font-weight: 700; }
     .section { padding: 48px 0; }
     .section h2 { font-size: 28px; margin: 0 0 8px; text-align: center; }
     .section .lead { text-align: center; color: var(--muted); max-width: 680px; margin: 0 auto 28px; font-size: 15.5px; }
@@ -135,25 +145,25 @@
   <main class="container">
     <section class="hero">
       <span class="pill">🛡️ 100% LOCAL · ZERO CLOUD UPLOADS · CHROME &amp; EDGE</span>
-      <h1>Auto-Redacting SOP &amp; Visual Bug-Repro Recorder</h1>
-      <p>The offline, one-time-purchase alternative to <strong>Scribe ($35/mo)</strong> and <strong>Jam.dev ($14/mo)</strong>. Blur customer PII, API keys, and card numbers <em>before</em> every screenshot, capture redacted console &amp; HTTP 500 logs, and export Markdown and Offline HTML/PDF free, or Word, PowerPoint and Playwright specs with Pro.</p>
+      <h1>Hand Over a Step-by-Step Guide with Customer Data Blurred</h1>
+      <p>For support and QA teams: do the task once, and RedacStep writes the SOP or bug report. It blurs the customer PII, API keys and card numbers it finds <em>before</em> each screenshot. Review the guide, then share it.</p>
       <div data-install="hero">
         <div class="cta-row">
+          <a class="btn btn-sample" href="./sample-guide.html">See a finished guide, no install</a>
           <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/eigafpcdhbokogadklgabhilfkhhjahp?utm_source=redacstep-web&amp;utm_medium=homepage&amp;utm_content=hero" target="_blank" rel="noopener">✨ Add to Microsoft Edge — Free</a>
           <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/kekhhpfhpfeebkhojokobdgbkimhaodl?utm_source=redacstep-web&amp;utm_medium=homepage&amp;utm_content=hero" target="_blank" rel="noopener">Add to Chrome — Free</a>
-          <a class="btn btn-secondary" href="#compare">Compare vs. Cloud Recorders →</a>
         </div>
-        <p class="store-note"><span class="nowrap">Free on Microsoft Edge Add-ons</span> · <span class="nowrap">Free on the Chrome Web Store</span> · <a class="nowrap" href="#chrome-caution">Chrome says “Proceed with caution”?</a></p>
+        <p class="store-note"><span class="nowrap">The guide shows made-up customers</span> · <a class="nowrap" href="#chrome-caution">Chrome says “Proceed with caution”?</a></p>
       </div>
       <div class="hero-shot">
         <img src="./assets/redacstep-demo.gif" alt="RedacStep blurring an email, a card number and an API key, redacting a logged error, and a recorded step in the editor and in the offline export" />
       </div>
-      <p class="sample-note"><a class="nowrap" href="./sample-guide.html">Open a sample guide — no install</a> · <span class="nowrap">the offline HTML a teammate gets,</span> <span class="nowrap">recorded on made-up data</span></p>
+      <p class="compare-note">Export Markdown and Offline HTML/PDF free, or Word, PowerPoint and Playwright specs with Pro. The offline, one-time-purchase alternative to <strong>Scribe ($35/mo)</strong> and <strong>Jam.dev ($14/mo)</strong>. <a class="nowrap" href="#compare">Compare vs. cloud recorders →</a></p>
     </section>
 
     <section class="section" id="features">
       <h2>Built for Privacy-Strict Teams, QA Engineers &amp; Consultants</h2>
-      <p class="lead">Everything executes inside your local browser memory and IndexedDB. Zero accounts, zero servers, zero NDA leaks.</p>
+      <p class="lead">Recordings stay in your browser’s memory and IndexedDB, with no account and no upload. Automatic blur can miss something, so review every guide before you share it.</p>
       <div class="grid-3">
         <article class="card">
           <h3>🛡️ Live DOM Auto-Redaction</h3>
@@ -161,7 +171,7 @@
         </article>
         <article class="card">
           <h3>✅ Every Screenshot Checked</h3>
-          <p>After each screenshot, RedacStep checks the image itself: if a blur did not make it in, on the page or inside any frame, it takes the shot again, and if that fails too, the step keeps no image and says why. A blur that fails never shows the data in clear.</p>
+          <p>After each screenshot, RedacStep checks the image itself: if a blur did not make it in, on the page or inside any frame, it takes the shot again, and if that fails too, the step keeps no image and says why. It checks the blurs it made; look for anything it did not recognize when you review the guide.</p>
         </article>
         <article class="card">
           <h3>🎯 Reusable Domain Blur Rules</h3>
@@ -275,7 +285,7 @@
             <div style="display:flex;flex-direction:column;gap:8px;">
               <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/eigafpcdhbokogadklgabhilfkhhjahp?utm_source=redacstep-web&amp;utm_medium=homepage&amp;utm_content=plan" target="_blank" rel="noopener">Add to Microsoft Edge — Free</a>
               <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/kekhhpfhpfeebkhojokobdgbkimhaodl?utm_source=redacstep-web&amp;utm_medium=homepage&amp;utm_content=plan" target="_blank" rel="noopener">Add to Chrome — Free</a>
-              <a class="btn btn-secondary" href="./privacy.html">Privacy Guarantee →</a>
+              <a class="btn btn-secondary" href="./privacy.html">Privacy Policy →</a>
             </div>
             <p class="store-note">Free on Microsoft Edge Add-ons and the Chrome Web Store · <a class="nowrap" href="#chrome-caution">Chrome says “Proceed with caution”?</a></p>
           </div>
@@ -331,14 +341,23 @@
     // A launch post links here with ?ref=<site> (or utm_* tags): pass it on to the store and Pro buttons, so the Chrome
     // Web Store and Gumroad count each post's visits (#44). No request, cookie or storage: this page sends nothing.
     (function () {
+      var sample = './sample-guide.html';
+      // The sample guide's footer links back here as ?ref=sample-guide. The tags the visitor first came with went along
+      // on the sample's own address, so they are in the referrer: put them back, for install.js too.
+      var from = document.referrer.split('?');
+      if (from[1] && from[0] === new URL(sample, location.href).href) history.replaceState(null, '', '?' + from[1] + location.hash);
       var query = new URLSearchParams(location.search);
       var valid = /^[\w.-]{1,64}$/;
       var tags = [];
+      var kept = [];
       [['ref', 'utm_source'], ['utm_source', 'utm_source'], ['utm_medium', 'utm_medium'], ['utm_campaign', 'utm_campaign']].forEach(function (pair) {
         var value = query.get(pair[0]);
-        if (value && valid.test(value)) tags.push([pair[1], value]);
+        if (!value || !valid.test(value)) return;
+        tags.push([pair[1], value]);
+        kept.push(pair[0] + '=' + value);
       });
       if (!tags.length) return;
+      document.querySelector('a[href="' + sample + '"]').setAttribute('href', sample + '?' + kept.join('&'));
       document.querySelectorAll('a[href*="utm_source=redacstep-web"]').forEach(function (link) {
         var href = link.getAttribute('href');
         tags.forEach(function (tag) {
