@@ -4,6 +4,42 @@
 // "Allow extensions from other stores" prompt. Safari and Firefox read which browsers work; phones and tablets, which cannot install an extension, get
 // a way to send the homepage to a computer, tagged ?ref=<incoming ref, else site>-mobile so the stores count those
 // visits (#44). No request, cookie or storage: like the rest of the site, it sends nothing.
+
+// A post links to any page that loads this script with ?ref=<site> (or utm_* tags): pass them on to the store and Pro
+// buttons, in place of the page's own redacstep-web or seo-<page> source, so the Chrome Web Store and Gumroad count each
+// post's visits (#44, #352). Links to the other pages with install buttons carry them along.
+(function () {
+  // The sample guide's footer links home as ?ref=sample-guide. The tags the visitor first came with went along on the
+  // sample's own address, so they are in the referrer: put them back, for the install buttons below too (#311).
+  var from = (document.referrer || '').split('?');
+  if (from[1] && from[0] === new URL('./sample-guide.html', location.href).href) history.replaceState(null, '', '?' + from[1] + location.hash);
+  var query = new URLSearchParams(location.search);
+  var valid = /^[\w.-]{1,64}$/;
+  var tags = [];
+  var kept = [];
+  [['ref', 'utm_source'], ['utm_source', 'utm_source'], ['utm_medium', 'utm_medium'], ['utm_campaign', 'utm_campaign']].forEach(function (pair) {
+    var value = query.get(pair[0]);
+    if (!value || !valid.test(value)) return;
+    tags.push([pair[1], value]);
+    kept.push(pair[0] + '=' + value);
+  });
+  if (!tags.length) return;
+  document.querySelectorAll('a[href^="https://"][href*="utm_source="]').forEach(function (link) {
+    var href = link.getAttribute('href');
+    tags.forEach(function (tag) {
+      var param = new RegExp('([?&]' + tag[0] + '=)[^&#]*');
+      href = param.test(href) ? href.replace(param, function (match, name) { return name + tag[1]; }) : href + '&' + tag[0] + '=' + tag[1];
+    });
+    link.setAttribute('href', href);
+  });
+  // The homepage, the sample guide, the how-to and the comparison pages; the site's other pages have no use for the tags.
+  document.querySelectorAll('a[href^="./"], a[href^="../"]').forEach(function (link) {
+    var parts = link.getAttribute('href').split('#');
+    if (!/\/(sample-guide\.html|(how-to|vs)\/[\w-]+\.html)?$/.test(new URL(parts[0], location.href).pathname)) return;
+    link.setAttribute('href', parts[0] + '?' + kept.join('&') + (parts.length > 1 ? '#' + parts[1] : ''));
+  });
+})();
+
 (function () {
   var HOME = 'https://963239327.github.io/redacstep-web/';
   var EDGE_BEHIND = false;

@@ -340,37 +340,6 @@
       </div>
     </div>
   </footer>
-  <script>
-    // A launch post links here with ?ref=<site> (or utm_* tags): pass it on to the store and Pro buttons, so the Chrome
-    // Web Store and Gumroad count each post's visits (#44). No request, cookie or storage: this page sends nothing.
-    (function () {
-      var sample = './sample-guide.html';
-      // The sample guide's footer links back here as ?ref=sample-guide. The tags the visitor first came with went along
-      // on the sample's own address, so they are in the referrer: put them back, for install.js too.
-      var from = document.referrer.split('?');
-      if (from[1] && from[0] === new URL(sample, location.href).href) history.replaceState(null, '', '?' + from[1] + location.hash);
-      var query = new URLSearchParams(location.search);
-      var valid = /^[\w.-]{1,64}$/;
-      var tags = [];
-      var kept = [];
-      [['ref', 'utm_source'], ['utm_source', 'utm_source'], ['utm_medium', 'utm_medium'], ['utm_campaign', 'utm_campaign']].forEach(function (pair) {
-        var value = query.get(pair[0]);
-        if (!value || !valid.test(value)) return;
-        tags.push([pair[1], value]);
-        kept.push(pair[0] + '=' + value);
-      });
-      if (!tags.length) return;
-      document.querySelector('a[href="' + sample + '"]').setAttribute('href', sample + '?' + kept.join('&'));
-      document.querySelectorAll('a[href*="utm_source=redacstep-web"]').forEach(function (link) {
-        var href = link.getAttribute('href');
-        tags.forEach(function (tag) {
-          var param = new RegExp('([?&]' + tag[0] + '=)[^&#]*');
-          href = param.test(href) ? href.replace(param, function (match, name) { return name + tag[1]; }) : href + '&' + tag[0] + '=' + tag[1];
-        });
-        link.setAttribute('href', href);
-      });
-    })();
-  </script>
   <script src="./assets/install.js"></script>
 </body>
 </html>
