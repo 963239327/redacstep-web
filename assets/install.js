@@ -63,6 +63,16 @@
       phone: "RedacStep est une extension pour Chrome et Edge sur ordinateur. Envoyez-vous le lien et installez-la sur votre ordinateur.",
       send: 'Envoyer le lien', copy: 'Copier le lien', copied: 'Lien copié', mail: 'Recevoir le lien par e-mail', subject: 'RedacStep pour mon ordinateur',
       browsers: 'RedacStep fonctionne sur ordinateur dans Chrome, Edge, Brave, Arc et les autres navigateurs Chromium.'
+    },
+    es: {
+      phone: 'RedacStep es una extensión para Chrome y Edge en el ordenador. Envíate el enlace e instálala allí.',
+      send: 'Enviar el enlace', copy: 'Copiar enlace', copied: 'Enlace copiado', mail: 'Enviar por correo', subject: 'RedacStep para mi ordenador',
+      browsers: 'RedacStep funciona en el ordenador con Chrome, Edge, Brave, Arc y otros navegadores Chromium.'
+    },
+    'pt-BR': {
+      phone: 'O RedacStep é uma extensão para o Chrome e o Edge no computador. Envie o link para você mesmo e instale por lá.',
+      send: 'Enviar o link', copy: 'Copiar link', copied: 'Link copiado', mail: 'Enviar por e-mail', subject: 'RedacStep para o meu computador',
+      browsers: 'O RedacStep funciona no computador com Chrome, Edge, Brave, Arc e outros navegadores Chromium.'
     }
   };
   var lang = document.documentElement.getAttribute('lang');

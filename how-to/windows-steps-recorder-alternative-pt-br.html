@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alternativa ao Gravador de Passos do Windows 11, para a web</title>
+  <meta name="description" content="O Gravador de Passos (psr.exe) vai sair do Windows. No navegador, cada clique vira uma etapa com captura de tela e os dados privados desfocados." />
+  <link rel="canonical" href="https://963239327.github.io/redacstep-web/how-to/windows-steps-recorder-alternative-pt-br.html" />
+  <link rel="alternate" hreflang="en" href="https://963239327.github.io/redacstep-web/how-to/windows-steps-recorder-alternative.html" />
+  <link rel="alternate" hreflang="de" href="https://963239327.github.io/redacstep-web/how-to/windows-steps-recorder-alternative-de.html" />
+  <link rel="alternate" hreflang="ja" href="https://963239327.github.io/redacstep-web/how-to/windows-steps-recorder-alternative-ja.html" />
+  <link rel="alternate" hreflang="fr" href="https://963239327.github.io/redacstep-web/how-to/windows-steps-recorder-alternative-fr.html" />
+  <link rel="alternate" hreflang="es" href="https://963239327.github.io/redacstep-web/how-to/windows-steps-recorder-alternative-es.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://963239327.github.io/redacstep-web/how-to/windows-steps-recorder-alternative-pt-br.html" />
+  <link rel="alternate" hreflang="x-default" href="https://963239327.github.io/redacstep-web/how-to/windows-steps-recorder-alternative.html" />
+  <meta property="og:title" content="Alternativa ao Gravador de Passos do Windows 11, para a web" />
+  <meta property="og:description" content="O Gravador de Passos (psr.exe) vai sair do Windows. No navegador, cada clique vira uma etapa com captura de tela e os dados privados desfocados." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://963239327.github.io/redacstep-web/how-to/windows-steps-recorder-alternative-pt-br.html" />
+  <meta property="og:image" content="https://963239327.github.io/redacstep-web/assets/og-card-1200x630.png" />
+  <link rel="icon" href="../assets/icon128.png" type="image/png" />
+  <style>
+    :root { --bg: #0b1120; --surface: #111827; --card: #1e293b; --border: #334155; --text: #f8fafc; --muted: #94a3b8; --accent: #10b981; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: radial-gradient(circle at 20% 0%, #172554 0%, var(--bg) 52%); color: var(--text); line-height: 1.6; }
+    a { color: inherit; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    header { border-bottom: 1px solid rgba(51, 65, 85, 0.7); }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; padding-bottom: 14px; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 18px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--muted); }
+    .nav-links a { text-decoration: none; white-space: nowrap; }
+    h1 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.16; margin: 40px 0 14px; letter-spacing: -0.5px; }
+    h2 { font-size: 24px; margin: 40px 0 12px; }
+    .lead { color: #cbd5e1; font-size: 17px; max-width: 760px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 8px; }
+    .btn { display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 10px; font-weight: 800; font-size: 14.5px; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-secondary { background: var(--card); color: #fff; border: 1px solid var(--border); }
+    .install-note { color: var(--muted); font-size: 13.5px; margin: 14px 0 0; }
+    .install-mobile { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+    .install-mobile p { flex-basis: 100%; margin: 0 0 4px; color: #cbd5e1; }
+    .install-mobile button.btn { font-family: inherit; border: 1px solid transparent; cursor: pointer; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; vertical-align: top; overflow-wrap: anywhere; }
+    th { background: var(--card); color: #cbd5e1; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+    td:first-child { color: var(--muted); font-weight: 700; min-width: 120px; }
+    ul { padding-left: 20px; color: #cbd5e1; }
+    .muted { color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; }
+    footer { border-top: 1px solid var(--border); margin-top: 48px; padding: 24px 0 40px; color: var(--muted); font-size: 13px; }
+    .foot-row { display: flex; gap: 8px 18px; flex-wrap: wrap; }
+    @media (max-width: 600px) {
+      thead { display: none; }
+      table, tbody, tr, td { display: block; width: 100%; }
+      tr { border-bottom: 1px solid var(--border); padding: 6px 0; }
+      td { border: 0; padding: 4px 14px; }
+      td[data-label]::before { content: attr(data-label) ": "; font-weight: 700; color: #cbd5e1; }
+    }
+    main p, main li { max-width: 760px; }
+    main p { color: #cbd5e1; }
+    ol { padding-left: 22px; color: #cbd5e1; }
+    li { margin: 6px 0; }
+    figure { margin: 28px 0 8px; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; }
+    figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../"><img src="../assets/icon128.png" alt="RedacStep" /><span>RedacStep</span></a>
+      <nav class="nav-links"><a href="../#features">Recursos</a><a href="../#pricing">Preços</a><a href="../privacy.html">Privacidade</a></nav>
+    </div>
+  </header>
+  <main class="container">
+    <h1>Alternativa ao Gravador de Passos do Windows 11, para a web</h1>
+    <p class="lead">A Microsoft não atualiza mais o Gravador de Passos (também chamado de Gravador de Etapas, psr.exe) e vai removê-lo em uma versão futura do Windows. Se as etapas que você quer gravar acontecem no navegador, como em um aplicativo web, um painel de administração ou uma ferramenta de suporte, o RedacStep faz esse trabalho direto no Chrome e no Microsoft Edge: cada clique vira uma etapa numerada com uma captura de tela, e endereços de e-mail, números de cartão e chaves são desfocados antes de cada captura. A extensão é gratuita e está em português.</p>
+    <p class="muted"><a href="./windows-steps-recorder-alternative.html" hreflang="en" lang="en">English</a> · <a href="./windows-steps-recorder-alternative-de.html" hreflang="de" lang="de">Deutsch</a> · <a href="./windows-steps-recorder-alternative-ja.html" hreflang="ja" lang="ja">日本語</a> · <a href="./windows-steps-recorder-alternative-fr.html" hreflang="fr" lang="fr">Français</a> · <a href="./windows-steps-recorder-alternative-es.html" hreflang="es" lang="es">Español</a></p>
+    <div class="cta-row"><a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/eigafpcdhbokogadklgabhilfkhhjahp?utm_source=seo-windows-steps-recorder-alternative-pt-br&amp;utm_medium=how-to&amp;utm_content=install" target="_blank" rel="noopener">Adicionar ao Microsoft Edge, grátis</a><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/kekhhpfhpfeebkhojokobdgbkimhaodl?utm_source=seo-windows-steps-recorder-alternative-pt-br&amp;utm_medium=how-to&amp;utm_content=install" target="_blank" rel="noopener">Adicionar ao Chrome, grátis</a></div>
+    <p class="muted">Plano gratuito sem conta, até 15 etapas por guia. O Pro custa $19 em pagamento único para uma pessoa, ou $49 em pagamento único para uma equipe de cinco.</p>
+
+    <h2>Passo a passo</h2>
+    <ol>
+      <li>Abra o RedacStep na Chrome Web Store ou nos complementos do Microsoft Edge e adicione a extensão.</li>
+      <li>Clique no botão Extensões da barra de ferramentas e fixe o RedacStep para tê-lo sempre a um clique.</li>
+      <li>Abra o aplicativo web, clique no ícone do RedacStep, escolha “Guia” ou “Relatório de bug” e clique em “Gravar esta aba”.</li>
+      <li>Faça a tarefa e depois clique em “Concluir e editar” para revisar as etapas e adicionar notas.</li>
+      <li>Exporte em Markdown, em um único arquivo HTML offline ou em PDF e, com o Pro, em um documento do Word. O Gravador de Passos salvava um arquivo ZIP com um documento MHT.</li>
+    </ol>
+    <figure>
+      <img src="../assets/02-studio-editor-1280x800.png" alt="Uma etapa gravada no editor do RedacStep, numerada, com uma nota e ferramentas de desenho" width="1280" height="800" loading="lazy" />
+      <figcaption>Uma etapa gravada, no editor. A imagem mostra a interface em inglês; em um navegador em português, ela aparece em português.</figcaption>
+    </figure>
+
+    <h2>O que muda em relação ao Gravador de Passos</h2>
+    <ul>
+      <li>O RedacStep grava apenas abas do navegador. Para programas de desktop, a Microsoft recomenda a Ferramenta de Recorte, a Xbox Game Bar e o Microsoft Clipchamp.</li>
+      <li>Se uma tarefa abre uma nova aba ou um pop-up, ela continua sendo uma única gravação. Alt+Shift+S (Control+Shift+S no Mac) adiciona como etapa a tela que você está vendo, por exemplo um resultado que não precisa de clique.</li>
+      <li>Endereços de e-mail, números de cartão, chaves de API e tokens são desfocados antes de cada captura. O Gravador de Passos capturava a tela como ela estava.</li>
+      <li>Seus guias ficam no seu computador e abrem em qualquer navegador ou editor de Markdown.</li>
+    </ul>
+
+    <h2>O idioma do guia</h2>
+    <p>Se o seu navegador estiver em português, o RedacStep escreve as etapas e os títulos em português. Para colegas de outros países, você pode mudar o idioma de cada guia no editor.</p>
+
+    <p class="muted">Fonte: <a href="https://learn.microsoft.com/pt-br/windows/whats-new/deprecated-features" rel="nofollow noopener" target="_blank">Lista de recursos preteridos do Windows, da Microsoft</a>, consultada em 2026-12-31.</p>
+
+    <h2>Mais sobre o RedacStep (em inglês)</h2>
+    <ul>
+      <li><a href="../" hreflang="en">Página inicial, com exemplos e preços</a></li>
+      <li><a href="../practice.html" hreflang="en">Página de prática com dados fictícios</a></li>
+      <li><a href="../security.html" hreflang="en">Como conferir que nada é enviado</a></li>
+      <li><a href="../help.html" hreflang="en">Ajuda</a></li>
+    </ul>
+  </main>
+  <footer>
+    <div class="container foot-row">
+      <a href="../">Início do RedacStep</a>
+      <a href="../#pricing">Preços</a>
+      <a href="../privacy.html">Privacidade</a>
+      <a href="https://963239327.github.io/craftleaf-studio/">Mais ferramentas gratuitas para o navegador, da CraftLeaf</a>
+    </div>
+  </footer>
+  <script src="../assets/install.js"></script>
+</body>
+</html>
