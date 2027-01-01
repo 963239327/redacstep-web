@@ -2,7 +2,7 @@
 // gets the Edge button first, since Edge Add-ons serves the build Chrome serves (#196). Set EDGE_BEHIND to true if Edge Add-ons
 // falls far behind again (#263): Edge visitors then get the Chrome Web Store first, Edge Add-ons second and a line on Edge's
 // "Allow extensions from other stores" prompt. Safari and Firefox read which browsers work; phones and tablets, which cannot install an extension, get
-// a way to send the homepage to a computer, tagged ?ref=<incoming ref, else site>-mobile so the stores count those
+// a way to send the homepage (a translated page: itself, #367) to a computer, tagged ?ref=<incoming ref, else site>-mobile so the stores count those
 // visits (#44). No request, cookie or storage: like the rest of the site, it sends nothing.
 
 // A post links to any page that loads this script with ?ref=<site> (or utm_* tags): pass them on to the store and Pro
@@ -42,6 +42,31 @@
 
 (function () {
   var HOME = 'https://963239327.github.io/redacstep-web/';
+  // What this script writes, in the languages the site has pages in (#367).
+  var TEXT = {
+    en: {
+      phone: 'RedacStep is an extension for desktop Chrome and Edge. Send yourself the link and install it on your computer.',
+      send: 'Send the link', copy: 'Copy link', copied: 'Link copied', mail: 'Email me the link', subject: 'RedacStep for my computer',
+      browsers: 'RedacStep runs in desktop Chrome, Edge, Brave, Arc and other Chromium browsers.'
+    },
+    de: {
+      phone: 'RedacStep ist eine Erweiterung für Chrome und Edge auf dem Computer. Senden Sie sich den Link und installieren Sie sie dort.',
+      send: 'Link senden', copy: 'Link kopieren', copied: 'Link kopiert', mail: 'Link per E-Mail', subject: 'RedacStep für meinen Computer',
+      browsers: 'RedacStep läuft auf dem Computer in Chrome, Edge, Brave, Arc und anderen Chromium-Browsern.'
+    },
+    ja: {
+      phone: 'RedacStep はパソコン版の Chrome と Edge 用の拡張機能です。リンクを自分に送って、パソコンでインストールしてください。',
+      send: 'リンクを送る', copy: 'リンクをコピー', copied: 'コピーしました', mail: 'リンクをメールで送る', subject: 'RedacStep をパソコンに入れる',
+      browsers: 'RedacStep はパソコン版の Chrome、Edge、Brave、Arc などの Chromium 系ブラウザーで動きます。'
+    },
+    fr: {
+      phone: "RedacStep est une extension pour Chrome et Edge sur ordinateur. Envoyez-vous le lien et installez-la sur votre ordinateur.",
+      send: 'Envoyer le lien', copy: 'Copier le lien', copied: 'Lien copié', mail: 'Recevoir le lien par e-mail', subject: 'RedacStep pour mon ordinateur',
+      browsers: 'RedacStep fonctionne sur ordinateur dans Chrome, Edge, Brave, Arc et les autres navigateurs Chromium.'
+    }
+  };
+  var lang = document.documentElement.getAttribute('lang');
+  var text = TEXT[lang] || TEXT.en;
   var EDGE_BEHIND = false;
   var nav = navigator;
   var ua = nav.userAgent || '';
@@ -55,7 +80,9 @@
   var query = new URLSearchParams(location.search);
   var ref = query.get('ref') || query.get('utm_source') || '';
   ref = /^[\w.-]{1,64}$/.test(ref) ? ref.replace(/-mobile$/, '').slice(0, 57) : '';
-  var link = HOME + '?ref=' + (ref || 'site') + '-mobile';
+  // A translated page sends itself, so the visitor reads on in the same language.
+  var page = text === TEXT.en ? HOME : document.querySelector('link[rel="canonical"]').getAttribute('href');
+  var link = page + '?ref=' + (ref || 'site') + '-mobile';
 
   var groups = [];
   document.querySelectorAll('a.btn[href^="https://chromewebstore.google.com/"], a.btn[href^="https://microsoftedge.microsoft.com/"]').forEach(function (a) {
@@ -64,11 +91,11 @@
     group.links.push(a);
   });
 
-  function button(text, onClick) {
+  function button(label, onClick) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'btn btn-primary';
-    b.textContent = text;
+    b.textContent = label;
     b.addEventListener('click', function () { onClick(b); });
     return b;
   }
@@ -76,19 +103,19 @@
   function phone(group) {
     var box = document.createElement('div');
     box.className = 'install-mobile';
-    var text = document.createElement('p');
-    text.textContent = 'RedacStep is an extension for desktop Chrome and Edge. Send yourself the link and install it on your computer.';
-    box.appendChild(text);
+    var intro = document.createElement('p');
+    intro.textContent = text.phone;
+    box.appendChild(intro);
     if (typeof nav.share === 'function') {
-      box.appendChild(button('Send the link', function () { nav.share({ title: 'RedacStep', url: link }).catch(function () {}); }));
+      box.appendChild(button(text.send, function () { nav.share({ title: 'RedacStep', url: link }).catch(function () {}); }));
     }
     if (nav.clipboard && typeof nav.clipboard.writeText === 'function') {
-      box.appendChild(button('Copy link', function (b) { nav.clipboard.writeText(link).then(function () { b.textContent = 'Link copied'; }, function () {}); }));
+      box.appendChild(button(text.copy, function (b) { nav.clipboard.writeText(link).then(function () { b.textContent = text.copied; }, function () {}); }));
     }
     var mail = document.createElement('a');
     mail.className = 'btn btn-secondary';
-    mail.href = 'mailto:?subject=' + encodeURIComponent('RedacStep for my computer') + '&body=' + encodeURIComponent(link);
-    mail.textContent = 'Email me the link';
+    mail.href = 'mailto:?subject=' + encodeURIComponent(text.subject) + '&body=' + encodeURIComponent(link);
+    mail.textContent = text.mail;
     box.appendChild(mail);
     // A row that opens with another button, such as the homepage's sample guide (#311), keeps it first.
     var leads = group.links.indexOf(group.parent.firstElementChild) < 0;
@@ -124,7 +151,7 @@
     if (!chromium) {
       var note = document.createElement('p');
       note.className = 'install-note';
-      note.textContent = 'RedacStep runs in desktop Chrome, Edge, Brave, Arc and other Chromium browsers.';
+      note.textContent = text.browsers;
       return group.parent.parentNode.insertBefore(note, group.parent);
     }
     var host = edge && !EDGE_BEHIND ? 'microsoftedge.microsoft.com' : 'chromewebstore.google.com';
